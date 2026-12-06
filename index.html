@@ -7,91 +7,161 @@
 <link rel="icon" href="data:,">
 <title>John Dhakal — Personal Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#e9e7f2;--side:#f5f3fc;--card:#fff;--cream:#f7f3ea;--ink:#1c1a26;--muted:#6b6878;--line:#ddd9ec;--green:#1d4a3a;--peach:#f6a87c;--peach2:#ffb98f;--gold:#b8912a;--violet:#4f46a5;--red:#b3402e;--radius:18px}
-html.dark{--bg:#14131c;--side:#1c1b28;--card:#222131;--cream:#2a2938;--ink:#f2efe6;--muted:#b6b2c4;--line:#38364d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-a{color:var(--violet)}button,input,select,textarea{font:inherit;min-height:40px}
-h1,h2,h3,.cond{font-family:Oswald,Archivo,sans-serif;letter-spacing:.02em;text-transform:uppercase}
-.eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--muted)}
-.date{font-family:Georgia,serif;font-style:italic;color:var(--red)}
+:root{
+  --bg:#f4f1ea;--side:#edeadf;--card:#fbfaf5;--paper:#f8f5ee;
+  --ink:#24221c;--muted:#6e695b;--line:rgba(36,34,28,.14);
+  --green:#1d4a3a;--green-deep:#16382c;--peach:#f2a97e;--cream:#f7f3ea;
+  --r-sm:8px;--r-md:12px;--r-lg:16px;
+}
+html.dark{
+  --bg:#1b1a15;--side:#211f19;--card:#26241d;--paper:#221f19;
+  --ink:#efeadb;--muted:#a49d8b;--line:rgba(239,234,219,.16);
+  --green:#2a5c48;--green-deep:#1d4a3a;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+a{color:var(--green)}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;min-height:40px;color:var(--ink)}
+h1,h2,h3{line-height:1.25;margin:0 0 8px}
+h2{font-size:28px;font-weight:600}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 12px}
+.display{font-family:Oswald,Inter,sans-serif;font-weight:500;letter-spacing:.01em;text-transform:uppercase}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 4px}
+.rule{border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:16px}
+.muted{color:var(--muted)}
+.ic{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
 /* layout */
-.sidebar{position:fixed;left:0;top:0;bottom:0;width:280px;background:var(--side);border-right:1px solid var(--line);padding:22px 18px;display:flex;flex-direction:column;overflow-y:auto;z-index:30}
-.brand{display:flex;gap:12px;align-items:center;margin-bottom:6px}
-.mono{width:52px;height:52px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-family:Oswald;font-weight:700;font-size:1.15rem;flex:none}
-.brand b{font-family:Oswald;letter-spacing:.06em}
-.brand small{display:block;color:var(--muted);letter-spacing:.14em;font-size:.62rem}
-.navgroup{margin-top:20px}
-.navgroup p{font-size:.65rem;letter-spacing:.2em;color:var(--muted);font-weight:700;margin:0 0 6px}
-.nav a{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
-.nav a:hover,.nav a.active{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.06)}
-html.dark .nav a:hover,html.dark .nav a.active{background:#2c2b3f}
-.badge{background:var(--violet);color:#fff;font-size:.68rem;padding:1px 7px;border-radius:99px}
-.mini{margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:10px;align-items:center}
-.mini .dot{width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
-.main{margin-left:280px;padding:0 28px 40px;max-width:1180px}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:272px;background:var(--side);border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;overflow-y:auto;z-index:30}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 0 16px}
+.mono-mark{width:48px;height:48px;border-radius:12px;background:var(--green);color:var(--cream);display:grid;place-items:center;font-family:Oswald,Inter,sans-serif;font-weight:500;font-size:17px;flex:none}
+.brand b{font-size:16px;font-weight:600;display:block;line-height:1.3}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.navgroup{margin:24px 0 0}
+.navgroup:first-of-type{margin-top:8px}
+.navgroup>p{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 8px}
+.nav a{display:flex;align-items:center;gap:10px;min-height:36px;padding:4px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;margin-bottom:4px;transition:background-color 120ms ease,color 120ms ease}
+.nav a:hover{background:var(--card)}
+.nav a.active{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.nav a .count{margin-left:auto;font-size:12px;color:var(--muted)}
+.mini{margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center}
+.mini .dot{width:36px;height:36px;border-radius:8px;background:var(--green);color:var(--cream);display:grid;place-items:center;font-weight:600;flex:none}
+.main{margin-left:272px;padding:0 32px 40px;max-width:1180px}
 .topbar{position:sticky;top:0;background:var(--bg);z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .topbar .crumb{font-weight:600}
-.pillbtn{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-block}
-.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--ink)}
-section.page{display:none;padding-top:26px}section.page.show{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.btn-peach{background:var(--peach);color:#22160d;border:0;border-radius:99px;padding:12px 22px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
-.btn-ghost{background:transparent;border:1px solid var(--line);border-radius:99px;padding:10px 18px;cursor:pointer;color:var(--ink)}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);margin:6px 0 12px}
-label{font-weight:600;font-size:.9rem}
-.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--violet);border-radius:99px}
-.tag{display:inline-block;background:var(--cream);border:1px solid var(--line);padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:600}
-.panel{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}.panel.open{display:block}
-footer{margin-top:40px;border-top:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.topbar .crumb span{color:var(--muted);font-weight:400}
+section.page{display:none;padding-top:24px}
+section.page.show{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.stack>*+*{margin-top:16px}
+.btn{background:var(--green);color:var(--cream);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:500;text-decoration:none;display:inline-block;transition:background-color 120ms ease}
+.btn:hover{background:var(--green-deep);text-decoration:none}
+.btn-ghost{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;color:var(--ink);transition:background-color 120ms ease,border-color 120ms ease}
+.btn-ghost:hover{background:var(--paper)}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);margin:4px 0 12px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+label{font-weight:500;font-size:14px;display:block;margin-top:4px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:8px}
+.tag{display:inline-block;background:var(--paper);border:1px solid var(--line);padding:2px 8px;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted)}
+.panel{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.panel.open{display:block}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:16px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
 /* hero */
-.hero{background:var(--green);color:#f7f3ea;border-radius:26px;padding:34px;display:grid;grid-template-columns:1.5fr .8fr;gap:24px;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(3.4rem,9vw,6.2rem);line-height:.92;margin:10px 0}
-.hero h1 .out{color:transparent;-webkit-text-stroke:2px var(--peach2)}
-.hero .tw{font-size:1.25rem}.hero .tw b{color:var(--peach2)}
-.portrait{border:2px solid #f7f3ea;border-radius:16px;min-height:280px;display:grid;place-items:center;text-align:center;background:rgba(255,255,255,.06);padding:16px}
-.herofoot{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(255,255,255,.25);padding-top:14px;font-size:.75rem;letter-spacing:.16em}
-.stat{text-align:center}.stat b{font-size:1.8rem;font-family:Oswald}
-.timeline{border-left:3px solid var(--violet);margin-left:8px;padding-left:22px}.timeline div{margin-bottom:22px;position:relative}.timeline div:before{content:"";position:absolute;left:-30px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--peach);border:2px solid var(--violet)}
-.ttt{display:grid;grid-template-columns:repeat(3,64px);gap:6px}.ttt button{height:64px;font-size:1.6rem;font-weight:800;background:var(--cream);border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--ink)}
-.memgrid{display:grid;grid-template-columns:repeat(4,64px);gap:8px}.memgrid button{height:64px;font-size:1.5rem;border-radius:10px;border:1px solid var(--line);background:var(--cream);cursor:pointer}
-.sudoku{display:grid;grid-template-columns:repeat(9,36px);gap:2px}.sudoku input{width:36px;height:36px;text-align:center;padding:0;margin:0;font-weight:700}
-canvas#snake{background:#10231c;border-radius:10px;max-width:100%}
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:99}
-@media(max-width:860px){.sidebar{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}.main{margin-left:0;padding:0 16px 32px}.hero{grid-template-columns:1fr}.grid3,.grid2{grid-template-columns:1fr}.sudoku{grid-template-columns:repeat(9,32px)}.sudoku input{width:32px;height:32px}}
+.hero{background:var(--green);color:var(--cream);border-radius:16px;padding:32px;display:grid;grid-template-columns:1.4fr .9fr;gap:24px}
+.hero .eyebrow{color:#c9d6cc}
+.hero h1{font-size:clamp(48px,8vw,84px);line-height:1;margin:8px 0 16px}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px var(--peach)}
+.hero .tw{font-size:20px}
+.hero .tw b{color:var(--peach);font-weight:600}
+.hero a{color:var(--cream)}
+.herofoot{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid rgba(247,243,234,.28);padding-top:12px;font-size:13px;color:#d8e0d5}
+.portrait{border:1px solid rgba(247,243,234,.6);border-radius:12px;min-height:200px;display:grid;place-items:center;text-align:center;background:rgba(255,255,255,.05);padding:16px}
+.indexcard{background:var(--cream);color:var(--ink);border-radius:12px;padding:16px;margin-top:16px}
+.indexcard h3{font-size:14px;font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:8px;margin-bottom:8px}
+.indexcard table{width:100%;border-collapse:collapse;font-size:14px}
+.indexcard td{padding:6px 0;border-bottom:1px solid rgba(36,34,28,.12)}
+.indexcard td:last-child{text-align:right}
+.stat b{font-size:28px;font-weight:600;display:block}
+.stat span{font-size:13px;color:var(--muted)}
+.timeline{border-left:1px solid var(--line);margin-left:8px;padding-left:24px}
+.timeline>div{margin-bottom:24px;position:relative}
+.timeline>div:before{content:"";position:absolute;left:-29px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--green)}
+.date{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:var(--muted)}
+.result{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:16px;margin-top:12px}
+.result .big{font-size:24px;font-weight:600}
+.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.toolcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;text-align:left;width:100%;min-height:0;transition:background-color 120ms ease,border-color 120ms ease}
+.toolcard:hover{background:var(--paper);border-color:var(--ink)}
+.toolcard h3{font-size:16px;margin:0 0 4px}
+.toolcard p{margin:0;font-size:14px;color:var(--muted)}
+.toolcard .mono{font-size:12px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.kv dt{font-size:13px;color:var(--muted)}
+.kv dd{margin:0 0 12px;font-size:16px}
+img.preview{max-width:100%;border:1px solid var(--line);border-radius:8px;display:block;margin:12px 0}
+@media(max-width:860px){
+  .sidebar{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .main{margin-left:0;padding:0 16px 32px}
+  .hero{grid-template-columns:1fr;padding:24px}
+  .grid3,.grid2,.toolgrid{grid-template-columns:1fr}
+  .kv{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-convert" viewBox="0 0 24 24"><path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 13l-4 4 4 4"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 13A8 8 0 1 1 11 4a6.5 6.5 0 0 0 9 9z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 13l-4 4 4 4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M6 11l6 6 6-6"/><path d="M4 21h16"/></symbol>
+  </defs>
+</svg>
 <aside class="sidebar">
-  <div class="brand"><div class="mono">JD</div><div><b>JOHN DHAKAL</b><small>JOHN DHAKAL.<br>THE PERSONAL INDEX</small></div></div>
-  <nav class="nav">
-    <div class="navgroup"><p>01 · START HERE</p>
-      <a href="#/home" data-nav="home">Home</a><a href="#/about" data-nav="about">About me</a></div>
-    <div class="navgroup"><p>02 · MAKE &amp; EXPLORE</p>
-      <a href="#/projects" data-nav="projects">Projects</a>
-      <a href="#/arcade" data-nav="arcade">Game arcade <span class="badge">7</span></a>
-      <a href="#/studio" data-nav="studio">Creator studio</a>
-      <a href="#/toolbox" data-nav="toolbox">Utility lab <span class="badge">11</span></a></div>
-    <div class="navgroup"><p>03 · LIFE, COLLECTED</p>
-      <a href="#/memories" data-nav="memories">My Journey</a>
-      <a href="#/goals" data-nav="goals">Life goals</a>
-      <a href="#/achievements" data-nav="achievements">Achievements</a></div>
-    <div class="navgroup"><p>04 · SAY HELLO</p>
-      <a href="#/guest" data-nav="guest">Guest zone</a>
-      <a href="#/contact" data-nav="contact">Contact</a></div>
+  <div class="brand"><div class="mono-mark">JD</div><div><b>John Dhakal</b><small>Personal portfolio</small></div></div>
+  <nav class="nav" aria-label="Sections">
+    <div class="navgroup"><p>Start here</p>
+      <a href="#/home" data-nav="home"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+      <a href="#/about" data-nav="about"><svg class="ic"><use href="#i-user"/></svg>About me</a></div>
+    <div class="navgroup"><p>Make and explore</p>
+      <a href="#/projects" data-nav="projects"><svg class="ic"><use href="#i-folder"/></svg>Projects</a>
+      <a href="#/converters" data-nav="converters"><svg class="ic"><use href="#i-convert"/></svg>Converters <span class="count mono">25 tools</span></a></div>
+    <div class="navgroup"><p>Life, collected</p>
+      <a href="#/memories" data-nav="memories"><svg class="ic"><use href="#i-route"/></svg>My journey</a>
+      <a href="#/goals" data-nav="goals"><svg class="ic"><use href="#i-target"/></svg>Life goals</a>
+      <a href="#/achievements" data-nav="achievements"><svg class="ic"><use href="#i-award"/></svg>Achievements</a></div>
+    <div class="navgroup"><p>Say hello</p>
+      <a href="#/guest" data-nav="guest"><svg class="ic"><use href="#i-message"/></svg>Guest zone</a>
+      <a href="#/contact" data-nav="contact"><svg class="ic"><use href="#i-mail"/></svg>Contact</a></div>
   </nav>
-  <div class="mini"><div class="dot">J</div><div><b>John's world</b><br><small style="color:var(--muted)">Nepal · Student &amp; builder</small></div></div>
+  <div class="mini"><div class="dot">J</div><div><b>John's world</b><br><small class="muted">Nepal · Student and builder</small></div></div>
 </aside>
 
 <div class="main">
 <header class="topbar">
-  <div class="crumb">John Dhakal <span style="color:var(--muted)">/ <span id="crumb">Home</span></span></div>
+  <div class="crumb">John Dhakal <span>/ <span id="crumb">Home</span></span></div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-    <span class="tag" id="clock">--:-- NPT</span>
-    <button class="iconbtn" id="darkBtn" aria-label="Toggle dark mode">🌙 Dark</button>
-    <a class="pillbtn" href="#/contact">Let's talk</a>
+    <span class="tag mono" id="clock">--:-- NPT</span>
+    <button class="btn-ghost" id="darkBtn" aria-label="Toggle dark mode"><svg class="ic"><use href="#i-moon"/></svg> Dark</button>
+    <a class="btn" href="#/contact">Let's talk</a>
   </div>
 </header>
 
@@ -99,138 +169,141 @@ canvas#snake{background:#10231c;border-radius:10px;max-width:100%}
 <section class="page" id="page-home">
   <div class="hero">
     <div>
-      <p class="eyebrow" style="color:#cfd8cf">Independent mind. Curious by nature. &nbsp; <span style="color:#7ee2a0">●</span> Nepal</p>
-      <p class="eyebrow" style="color:var(--peach2)">Computer Engineering / Creative Exploration</p>
-      <h1>JOHN<br><span class="out">DHAKAL</span></h1>
-      <p class="tw">Exploring life through <b id="typeword">Python</b><span aria-hidden="true">|</span></p>
+      <p class="eyebrow">Independent mind, curious by nature &nbsp;·&nbsp; Nepal</p>
+      <p class="eyebrow" style="color:var(--peach)">Computer engineering / Creative exploration</p>
+      <h1 class="display">John<br><span class="out">Dhakal</span></h1>
+      <p class="tw">Exploring life through <b>Python, Django and chatbots</b></p>
       <p>I'm a 2nd-year B.E. Computer Engineering student (2025–2029) learning to build with Python, Django, HTML, CSS, JavaScript and C++ — and learning how to teach an AI agent a skill.</p>
-      <p><a class="btn-peach" href="#/projects">Discover my work</a> &nbsp; <a href="#/about" style="color:#f7f3ea;font-weight:600">Meet the person →</a></p>
+      <p><a class="btn" href="#/projects" style="background:var(--peach);color:#22160d">Discover my work</a> &nbsp; <a href="#/about">Meet the person <svg class="ic"><use href="#i-arrow"/></svg></a></p>
     </div>
     <div>
-      <div class="portrait"><div><div style="font-family:Oswald;font-size:2.4rem">JD</div><p>Photo coming soon</p></div></div>
-      <p style="text-align:center"><b>John Dhakal</b><br><small>Second-Year Computer Engineering Student</small></p>
+      <div class="portrait"><div><div class="display" style="font-size:40px">JD</div><p style="margin:0">Photo coming soon</p></div></div>
+      <p style="text-align:center;margin-top:12px"><b>John Dhakal</b><br><small>Second-year Computer Engineering student</small></p>
+      <div class="indexcard">
+        <h3>Conversion table</h3>
+        <table>
+          <tr><td>1 kilometre</td><td class="mono">1,000 m</td></tr>
+          <tr><td>1 kilogram</td><td class="mono">2.205 lb</td></tr>
+          <tr><td>0 degrees C</td><td class="mono">32 °F</td></tr>
+          <tr><td>1 hour</td><td class="mono">3,600 s</td></tr>
+          <tr><td>1 megabyte</td><td class="mono">1,024 KB</td></tr>
+        </table>
+      </div>
     </div>
-    <div class="herofoot"><span>01 / A PERSONAL PORTFOLIO</span><span>BUILT WITH INTENTION. STILL EVOLVING.</span><span>LET'S CONNECT</span></div>
+    <div class="herofoot"><span>01 / A personal portfolio</span><span>Built with intention, still evolving</span><span>Let's connect</span></div>
   </div>
 
-  <h2 style="margin-top:34px"><span class="eyebrow">Current focus</span><br>The current chapter. <span class="tag">IN PROGRESS</span></h2>
+  <h2 class="rule" style="margin-top:40px"><span class="eyebrow">Current focus</span><br>The current chapter</h2>
   <div class="grid3">
-    <div class="card"><h3>Learning</h3><p>Python &amp; Django — going deeper every week, one concept and one small build at a time.</p></div>
+    <div class="card"><h3>Learning</h3><p>Python and Django — going deeper every week, one concept and one small build at a time.</p></div>
     <div class="card"><h3>Building</h3><p>This personal portfolio — my own corner of the internet, designed and built by me.</p></div>
     <div class="card"><h3>Looking ahead</h3><p>Teaching an AI agent a skill — and learning how agents learn, step by step.</p></div>
   </div>
 
-  <h2 style="margin-top:34px"><span class="eyebrow">Selected work</span><br>Small beginnings. Real experiences.</h2>
+  <h2 class="rule" style="margin-top:40px"><span class="eyebrow">Selected work</span><br>Small beginnings, real experiences</h2>
   <div class="grid3">
-    <div class="card"><p class="eyebrow">01 · Games</p><h3>Game Arcade</h3><p>Seven small browser games I built to practise JavaScript.</p><a href="#/arcade">Open the arcade →</a></div>
-    <div class="card"><p class="eyebrow">02 · Web</p><h3>Personal Portfolio</h3><p>This site — a personal index of what I'm learning and making.</p><a href="#/projects">See projects →</a></div>
-    <div class="card"><p class="eyebrow">03 · Utilities</p><h3>Utility Lab</h3><p>Eleven everyday tools that actually work, right in the browser.</p><a href="#/toolbox">Open the lab →</a></div>
+    <div class="card"><p class="eyebrow">01 · Projects</p><h3>Things I've built</h3><p>Three projects, from a finished chatbot integration to this site.</p><a href="#/projects">See projects <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    <div class="card"><p class="eyebrow">02 · Converters</p><h3>Convert one thing to another</h3><p>Units, numbers, text, colour, images and time — all in the browser, nothing uploaded.</p><a href="#/converters">Open converters <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    <div class="card"><p class="eyebrow">03 · About and journey</p><h3>The story so far</h3><p>Who I am, what I'm learning, and where the road has taken me since 2025.</p><a href="#/about">Meet the person <svg class="ic"><use href="#i-arrow"/></svg></a></div>
   </div>
   <div class="card grid3" style="margin-top:16px">
-    <div class="stat"><b>3</b><br>projects</div><div class="stat"><b>7</b><br>games</div><div class="stat"><b>11</b><br>tools</div>
+    <div class="stat"><b class="mono">3</b><span>projects</span></div>
+    <div class="stat"><b class="mono">25</b><span>converters</span></div>
+    <div class="stat"><b class="mono">100%</b><span>local, nothing uploaded</span></div>
   </div>
 
-  <h2 style="margin-top:34px"><span class="eyebrow">Beyond the build</span><br>More than what I build.</h2>
+  <h2 class="rule" style="margin-top:40px"><span class="eyebrow">Beyond the build</span><br>More than what I build</h2>
   <div class="grid3">
-    <div class="card"><h3>Life goals</h3><p>Everyday intentions I'm working towards.</p><a href="#/goals">See goals →</a></div>
-    <div class="card"><h3>My Journey</h3><p>The story so far, milestone by milestone.</p><a href="#/memories">See journey →</a></div>
-    <div class="card"><h3>Creator studio</h3><p>Make wish cards, quote cards and more.</p><a href="#/studio">Open studio →</a></div>
+    <div class="card"><h3>Life goals</h3><p>Everyday intentions I'm working towards.</p><a href="#/goals">See goals <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    <div class="card"><h3>My journey</h3><p>The story so far, milestone by milestone.</p><a href="#/memories">See journey <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+    <div class="card"><h3>Converters</h3><p>Small tools that turn one thing into another.</p><a href="#/converters">Open converters <svg class="ic"><use href="#i-arrow"/></svg></a></div>
   </div>
 
-  <div class="card" style="margin-top:22px;text-align:center">
-    <h2>Good ideas start with hello.</h2>
-    <p><a class="btn-peach" href="#/contact">Get in touch</a></p>
-    <blockquote id="quoteBox" style="font-family:Georgia,serif;font-style:italic;font-size:1.15rem">“The best way to learn is to build something real.”</blockquote>
+  <div class="card" style="margin-top:24px;text-align:center">
+    <h2>Good ideas start with hello</h2>
+    <p><a class="btn" href="#/contact">Get in touch</a></p>
+    <blockquote id="quoteBox" style="font-size:18px;margin:16px 0 12px">“The best way to learn is to build something real.”</blockquote>
     <button class="btn-ghost" id="quoteBtn">Another thought</button>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section class="page" id="page-about">
-  <p class="eyebrow">About me</p><h2 style="font-size:2.2rem">Hello, I'm John.</h2>
+  <p class="eyebrow">About me</p>
+  <h2 class="rule" style="font-size:32px">Hello, I'm John</h2>
   <div class="card">
     <p>I'm a second-year B.E. Computer Engineering student (2025–2029), based in Nepal. Right now most of my energy goes into learning Python and Django properly — not just watching tutorials, but building small things until the ideas stick.</p>
     <p>One project I'm proud of is my chatbot integration: I completed a project that connects a chatbot into a website, which taught me how the front end, the back end and an AI service actually talk to each other.</p>
     <p>I'm also fascinated by AI agents. I'm learning how to teach an agent a skill — breaking a workflow down into clear steps an agent can follow reliably. And outside code, I'm a beginner at video editing, learning a little at a time.</p>
   </div>
-  <h3 style="margin-top:26px">Currently learning</h3>
+  <h3 style="margin-top:24px">Currently learning</h3>
   <div class="card" id="skills"></div>
-  <h3 style="margin-top:26px">Beyond the code</h3>
+  <h3 style="margin-top:24px">Beyond the code</h3>
   <div class="grid2">
-    <div class="card"><h3>🛠️ Builder</h3><p>I learn fastest by making things — small, real and finished.</p></div>
-    <div class="card"><h3>📚 Learner</h3><p>A student first: curious, patient, and happy to start from zero.</p></div>
-    <div class="card"><h3>🎬 Creator</h3><p>Beginning video editing and enjoying the process of telling stories.</p></div>
-    <div class="card"><h3>💡 Tech enthusiast</h3><p>AI agents, new tools, new ideas — I like seeing what's possible.</p></div>
+    <div class="card"><h3>Builder</h3><p>I learn fastest by making things — small, real and finished.</p></div>
+    <div class="card"><h3>Learner</h3><p>A student first: curious, patient, and happy to start from zero.</p></div>
+    <div class="card"><h3>Creator</h3><p>Beginning video editing and enjoying the process of telling stories.</p></div>
+    <div class="card"><h3>Tech enthusiast</h3><p>AI agents, new tools, new ideas — I like seeing what's possible.</p></div>
   </div>
-  <h3 style="margin-top:26px">At a glance</h3>
+  <h3 style="margin-top:24px">At a glance</h3>
   <div class="card">
-    <p><b>Studying:</b> B.E. Computer Engineering, 2nd year (2025–2029)<br>
-    <b>Based in:</b> Nepal<br><b>Focus:</b> Python, Django &amp; AI agents<br><b>Also learning:</b> Video editing</p>
+    <dl class="kv">
+      <div><dt>Studying</dt><dd>B.E. Computer Engineering, 2nd year (2025–2029)</dd></div>
+      <div><dt>Based in</dt><dd>Nepal</dd></div>
+      <div><dt>Focus</dt><dd>Python, Django and AI agents</dd></div>
+      <div><dt>Also learning</dt><dd>Video editing</dd></div>
+    </dl>
     <p><a href="https://instagram.com/johndhakal" target="_blank" rel="noopener">Instagram — @johndhakal</a> &nbsp;·&nbsp; <a href="https://facebook.com/asl_john" target="_blank" rel="noopener">Facebook — @asl_john</a></p>
   </div>
 </section>
 
 <!-- PROJECTS -->
 <section class="page" id="page-projects">
-  <p class="eyebrow">Projects</p><h2 style="font-size:2.2rem">Things I've built.</h2>
+  <p class="eyebrow">Projects</p>
+  <h2 class="rule" style="font-size:32px">Things I've built</h2>
   <div class="grid3">
-    <div class="card"><span class="tag">Done</span> <span class="tag">Web</span><h3>Chatbot Integration</h3><p>A chatbot project I completed, integrating a chatbot into a website so visitors can get answers right on the page.</p></div>
-    <div class="card"><span class="tag">In progress</span> <span class="tag">Web</span><h3>Personal Portfolio</h3><p>This site — my personal index of projects, games, tools and goals, built by hand.</p></div>
-    <div class="card"><span class="tag">Learning</span> <span class="tag">Web</span><h3>Django Practice App</h3><p>Practising Django by building small apps: models, views, templates and forms.</p></div>
-  </div>
-</section>
-<!-- ARCADE -->
-<section class="page" id="page-arcade">
-  <p class="eyebrow">Game arcade</p><h2 style="font-size:2.2rem">Seven little games.</h2>
-  <p style="color:var(--muted)">Click Play on any game — it opens right here. Your best scores are kept on this device.</p>
-  <div class="grid2" id="gameGrid"></div>
-</section>
-
-<!-- STUDIO -->
-<section class="page" id="page-studio">
-  <p class="eyebrow">Creator studio</p><h2 style="font-size:2.2rem">Make something.</h2>
-  <div class="grid2">
-    <div class="card"><h3>🎂 Birthday Wish</h3><p>Create a cheerful birthday wish card.</p><button class="btn-ghost" data-open="st-bday">Open</button>
-      <div class="panel" id="st-bday"><label>Name</label><input id="bdName" placeholder="e.g. Maya"><label>Message</label><input id="bdMsg" placeholder="Have a wonderful year!"><button class="btn-peach" id="bdGo">Make card</button><div id="bdOut" style="margin-top:12px"></div></div></div>
-    <div class="card"><h3>🖼️ Social Post Designer</h3><p>Design a square post and download it as an image.</p><button class="btn-ghost" data-open="st-post">Open</button>
-      <div class="panel" id="st-post"><label>Text</label><input id="spText" value="Hello from John!"><label>Colour</label><input type="color" id="spColor" value="#1d4a3a"><div id="spPrev" style="width:220px;height:220px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;padding:14px;background:#1d4a3a">Hello from John!</div><p><button class="btn-peach" id="spDl">Download as image</button></p></div></div>
-    <div class="card"><h3>🪪 ID Card Studio</h3><p>Preview a simple student ID card.</p><button class="btn-ghost" data-open="st-id">Open</button>
-      <div class="panel" id="st-id"><label>Name</label><input id="idName" value="John Dhakal"><label>Course</label><input id="idCourse" value="B.E. Computer Engineering"><button class="btn-peach" id="idGo">Preview card</button><div id="idOut" style="margin-top:12px"></div></div></div>
-    <div class="card"><h3>💬 Quote Card Maker</h3><p>Turn a line you love into a styled card.</p><button class="btn-ghost" data-open="st-quote">Open</button>
-      <div class="panel" id="st-quote"><label>Quote</label><input id="qText" value="Keep learning, keep building."><button class="btn-peach" id="qGo">Make card</button><div id="qOut" style="margin-top:12px"></div></div></div>
+    <div class="card"><span class="tag">Done</span> <span class="tag">Web</span><h3 style="margin-top:12px">Chatbot Integration</h3><p>A chatbot project I completed, integrating a chatbot into a website so visitors can get answers right on the page.</p></div>
+    <div class="card"><span class="tag">In progress</span> <span class="tag">Web</span><h3 style="margin-top:12px">Personal Portfolio</h3><p>This site — my personal index of projects, converters and goals, built by hand.</p></div>
+    <div class="card"><span class="tag">Learning</span> <span class="tag">Web</span><h3 style="margin-top:12px">Django Practice App</h3><p>Practising Django by building small apps: models, views, templates and forms.</p></div>
   </div>
 </section>
 
-<!-- TOOLBOX -->
-<section class="page" id="page-toolbox">
-  <p class="eyebrow">Utility lab</p><h2 style="font-size:2.2rem">Eleven handy tools.</h2>
-  <div class="grid2" id="toolGrid"></div>
+<!-- CONVERTERS -->
+<section class="page" id="page-converters">
+  <p class="eyebrow">Converters</p>
+  <h2 class="rule" style="font-size:32px">One thing into another</h2>
+  <p class="muted">Twenty-five small converters. Pick one below — it opens here, runs entirely in your browser, and nothing you type or upload leaves this device.</p>
+  <div id="toolPanel" class="card" style="display:none;margin-bottom:24px"></div>
+  <div id="converterGroups"></div>
 </section>
 
 <!-- JOURNEY -->
 <section class="page" id="page-memories">
-  <p class="eyebrow">My journey</p><h2 style="font-size:2.2rem">The story so far.</h2>
+  <p class="eyebrow">My journey</p>
+  <h2 class="rule" style="font-size:32px">The story so far</h2>
   <div class="card"><div class="timeline">
     <div><span class="date">2025</span><h3>Started B.E. Computer Engineering</h3><p>Began my degree (2025–2029) and started taking programming seriously.</p></div>
     <div><span class="date">2025</span><h3>Built my first chatbot project</h3><p>Completed a chatbot integration project — my first real end-to-end build.</p></div>
-    <div><span class="date">2026</span><h3>Learning Django &amp; teaching an AI agent a skill</h3><p>Going deeper with Django while learning how AI agents can be taught new skills.</p></div>
+    <div><span class="date">2026</span><h3>Learning Django and teaching an AI agent a skill</h3><p>Going deeper with Django while learning how AI agents can be taught new skills.</p></div>
     <div><span class="date">2026</span><h3>Built this personal portfolio</h3><p>Designed and built this site as my personal index on the web.</p></div>
   </div></div>
 </section>
 
 <!-- GOALS -->
 <section class="page" id="page-goals">
-  <p class="eyebrow">Life goals</p><h2 style="font-size:2.2rem">Everyday intentions.</h2>
+  <p class="eyebrow">Life goals</p>
+  <h2 class="rule" style="font-size:32px">Everyday intentions</h2>
   <div class="card" id="goalList"></div>
   <div class="grid2" style="margin-top:16px">
     <div class="card"><h3>Build something useful</h3><p>The big chapter I'm working towards: software that genuinely helps people, starting small and shipping often.</p></div>
-    <div class="card"><h3>Travel far, travel light.</h3><p>See more of Nepal and the world beyond it — slowly, curiously, and with a camera in hand.</p></div>
+    <div class="card"><h3>Travel far, travel light</h3><p>See more of Nepal and the world beyond it — slowly, curiously, and with a camera in hand.</p></div>
   </div>
 </section>
 
 <!-- ACHIEVEMENTS -->
 <section class="page" id="page-achievements">
-  <p class="eyebrow">Achievements</p><h2 style="font-size:2.2rem">Milestones so far.</h2>
+  <p class="eyebrow">Achievements</p>
+  <h2 class="rule" style="font-size:32px">Milestones so far</h2>
   <div class="grid3">
     <div class="card"><span class="date">2025</span><h3>Started B.E. Computer Engineering</h3><p>Began my engineering degree, class of 2025–2029.</p></div>
     <div class="card"><span class="date">2025</span><h3>Completed Chatbot Integration</h3><p>Finished my chatbot integration project, end to end.</p></div>
@@ -240,163 +313,332 @@ canvas#snake{background:#10231c;border-radius:10px;max-width:100%}
 
 <!-- GUEST -->
 <section class="page" id="page-guest">
-  <p class="eyebrow">Guest zone</p><h2 style="font-size:2.2rem">Leave a note.</h2>
+  <p class="eyebrow">Guest zone</p>
+  <h2 class="rule" style="font-size:32px">Leave a note</h2>
   <div class="card">
-    <form id="guestForm"><label>Your name (optional)</label><input id="gName" placeholder="A friend">
-    <label>Message</label><textarea id="gMsg" rows="3" required placeholder="Say something kind…"></textarea>
-    <label>Type</label><select id="gType"><option>Support</option><option>Idea</option><option>Just saying hi</option></select>
-    <button class="btn-peach" type="submit">Post note</button></form>
-    <p style="color:var(--muted);font-size:.85rem">Notes are saved on this device only.</p>
+    <form id="guestForm"><label for="gName">Your name (optional)</label><input id="gName" placeholder="A friend">
+    <label for="gMsg">Message</label><textarea id="gMsg" rows="3" required placeholder="Say something kind"></textarea>
+    <label for="gType">Type</label><select id="gType"><option>Support</option><option>Idea</option><option>Just saying hi</option></select>
+    <button class="btn" type="submit">Post note</button></form>
+    <p class="muted" style="font-size:14px;margin:12px 0 0">Notes are saved on this device only.</p>
   </div>
   <div class="grid2" id="guestWall" style="margin-top:16px"></div>
 </section>
 
 <!-- CONTACT -->
 <section class="page" id="page-contact">
-  <p class="eyebrow">Contact</p><h2 style="font-size:2.2rem">Let's build something — or just say hello.</h2>
+  <p class="eyebrow">Contact</p>
+  <h2 class="rule" style="font-size:32px">Let's build something — or just say hello</h2>
   <div class="grid2">
     <div class="card"><h3>Find me here</h3>
-      <p><a href="https://instagram.com/johndhakal" target="_blank" rel="noopener">📷 Instagram — @johndhakal</a></p>
-      <p><a href="https://facebook.com/asl_john" target="_blank" rel="noopener">👍 Facebook — @asl_john</a></p>
+      <p><a href="https://instagram.com/johndhakal" target="_blank" rel="noopener">Instagram — @johndhakal</a></p>
+      <p><a href="https://facebook.com/asl_john" target="_blank" rel="noopener">Facebook — @asl_john</a></p>
       <h3 style="margin-top:20px">Local time</h3>
-      <p style="font-size:1.6rem;font-family:Oswald" id="clock2">--:--</p>
-      <p style="color:var(--muted)">Nepal · GMT+5:45</p></div>
+      <p class="mono" style="font-size:28px" id="clock2">--:--</p>
+      <p class="muted">Nepal · GMT+5:45</p></div>
     <div class="card"><h3>Send a message</h3>
-      <form id="contactForm"><label>Name</label><input required id="cName"><label>Email</label><input required type="email" id="cEmail"><label>Message</label><textarea required rows="4" id="cMsg"></textarea><button class="btn-peach" type="submit">Send message</button></form>
-      <p id="cThanks" style="display:none;font-weight:600">🙏 Thank you! Your message is noted — I'll get back to you soon. You can also reach me fastest on Instagram.</p></div>
+      <form id="contactForm"><label for="cName">Name</label><input required id="cName"><label for="cEmail">Email</label><input required type="email" id="cEmail"><label for="cMsg">Message</label><textarea required rows="4" id="cMsg"></textarea><button class="btn" type="submit">Send message</button></form>
+      <p id="cThanks" style="display:none;font-weight:600">Thank you. Your message is noted — I'll get back to you soon. You can also reach me fastest on Instagram.</p></div>
   </div>
 </section>
 
-<footer><span>© 2026 John Dhakal</span><span>A little corner. An ongoing story.</span><a href="#/home">Back to the beginning ↑</a></footer>
+<footer><span>© 2026 John Dhakal</span><span>A little corner. An ongoing story.</span><a href="#/home">Back to the beginning</a></footer>
 </div>
-<canvas class="confetti" id="confettiCv" width="900" height="600" style="display:none"></canvas>
 
 <script>
-var PAGES={home:'Home',about:'About me',projects:'Projects',arcade:'Game arcade',studio:'Creator studio',toolbox:'Utility lab',memories:'My Journey',goals:'Life goals',achievements:'Achievements',guest:'Guest zone',contact:'Contact'};
+var PAGES={home:'Home',about:'About me',projects:'Projects',converters:'Converters',memories:'My journey',goals:'Life goals',achievements:'Achievements',guest:'Guest zone',contact:'Contact'};
 function route(){var h=(location.hash||'#/home').replace('#/','');if(!PAGES[h])h='home';document.querySelectorAll('section.page').forEach(function(s){s.classList.remove('show')});var el=document.getElementById('page-'+h);if(el)el.classList.add('show');document.getElementById('crumb').textContent=PAGES[h];document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('active',a.getAttribute('data-nav')===h)});window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
-/* clock */
 function tickClock(){try{var t=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kathmandu',hour:'2-digit',minute:'2-digit'});document.getElementById('clock').textContent=t+' NPT';document.getElementById('clock2').textContent=t+' NPT';}catch(e){}}
 tickClock();setInterval(tickClock,15000);
-/* dark mode */
-document.getElementById('darkBtn').addEventListener('click',function(){var d=document.documentElement.classList.toggle('dark');this.textContent=d?'☀️ Light':'🌙 Dark'});
-/* typewriter */
-var words=['Python','Django','chatbots','AI agents','video editing','learning'],wi=0;
-setInterval(function(){wi=(wi+1)%words.length;document.getElementById('typeword').textContent=words[wi]},2200);
-/* quotes */
+document.getElementById('darkBtn').addEventListener('click',function(){var d=document.documentElement.classList.toggle('dark');this.innerHTML=d?'<svg class="ic"><use href="#i-sun"/></svg> Light':'<svg class="ic"><use href="#i-moon"/></svg> Dark'});
 var quotes=['“The best way to learn is to build something real.”','“Small steps, taken daily, become big journeys.”','“Curiosity is the engine; consistency is the fuel.”','“Teach an agent a skill, and you learn it twice.”'],qi=0;
 document.getElementById('quoteBtn').addEventListener('click',function(){qi=(qi+1)%quotes.length;document.getElementById('quoteBox').textContent=quotes[qi]});
-/* skills */
-var skills=[['Python',80],['Django',70],['HTML & CSS',85],['JavaScript',70],['C++',60]];
-document.getElementById('skills').innerHTML=skills.map(function(s){return '<p style="margin:10px 0"><b>'+s[0]+'</b> — '+s[1]+'%</p><div class="bar"><i style="width:'+s[1]+'%"></i></div>'}).join('');
-/* goals */
-var goals=[['Learn Python & Django every day',65],['Build a project every month',50],['Read a little every day',40],['Take care of health',55],['Never stop learning',90]];
-document.getElementById('goalList').innerHTML=goals.map(function(g){return '<p style="margin:12px 0"><b>'+g[0]+'</b> — '+g[1]+'%</p><div class="bar"><i style="width:'+g[1]+'%"></i></div>'}).join('');
-/* panel toggles */
-document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){document.getElementById(b.getAttribute('data-open')).classList.toggle('open')})});
-function best(k){try{return localStorage.getItem('jd_best_'+k)}catch(e){return null}}
-function setBest(k,v){try{var cur=parseFloat(localStorage.getItem('jd_best_'+k));if(isNaN(cur)||v>cur)localStorage.setItem('jd_best_'+k,v)}catch(e){}renderBest()}
-function bestLow(k,v){try{var cur=parseFloat(localStorage.getItem('jd_best_'+k));if(isNaN(cur)||v<cur)localStorage.setItem('jd_best_'+k,v)}catch(e){}renderBest()}
-function renderBest(){document.querySelectorAll('[data-best]').forEach(function(el){var v=best(el.getAttribute('data-best'));el.textContent='BEST: '+(v===null?'—':v)})}
-/* ---------- GAMES ---------- */
-var GAMES=[
- {id:'snake',icon:'🐍',name:'Snake Classic',desc:'Eat, grow, don\'t hit the wall. Arrow keys or buttons.'},
- {id:'ttt',icon:'❌',name:'Tic-Tac-Toe',desc:'You are X. Beat the computer.'},
- {id:'memory',icon:'🧠',name:'Memory Match',desc:'Flip cards and find all 8 pairs.'},
- {id:'guess',icon:'🔢',name:'Guess the Number',desc:'I\'m thinking of a number 1–100.'},
- {id:'rps',icon:'✊',name:'Rock Paper Scissors',desc:'First to bragging rights. Best of your luck.'},
- {id:'reaction',icon:'⚡',name:'Reaction Game',desc:'Wait for green, then tap as fast as you can.'},
- {id:'sudoku',icon:'🔲',name:'Sudoku',desc:'One easy puzzle. Fill it in and check.'}];
-document.getElementById('gameGrid').innerHTML=GAMES.map(function(g){return '<div class="card"><h3>'+g.icon+' '+g.name+'</h3><p>'+g.desc+'</p><p class="eyebrow" data-best="'+g.id+'">BEST: —</p><button class="btn-ghost" data-open="game-'+g.id+'">▶ Play</button><div class="panel" id="game-'+g.id+'"></div></div>'}).join('');
-document.querySelectorAll('#gameGrid [data-open]').forEach(function(b){b.addEventListener('click',function(){var p=document.getElementById(b.getAttribute('data-open'));p.classList.toggle('open');if(p.classList.contains('open')&&!p.dataset.init){p.dataset.init='1';initGame(b.getAttribute('data-open').replace('game-',''),p)}})});
-/* Snake */
-var snk={};
-function initSnake(p){p.innerHTML='<canvas id="snake" width="300" height="300"></canvas><p>Score: <b id="snScore">0</b></p><p><button class="btn-ghost" data-d="up">↑</button> <button class="btn-ghost" data-d="left">←</button> <button class="btn-ghost" data-d="down">↓</button> <button class="btn-ghost" data-d="right">→</button></p><button class="btn-peach" id="snStart">Start / Restart</button>';
- var cv=p.querySelector('#snake'),ctx=cv.getContext('2d');snk={cv:cv,ctx:ctx,s:[{x:7,y:7}],d:{x:1,y:0},f:{x:11,y:7},score:0,timer:null};
- function food(){snk.f={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)}}
- function draw(){ctx.fillStyle='#10231c';ctx.fillRect(0,0,300,300);ctx.fillStyle='#f6a87c';ctx.fillRect(snk.f.x*20,snk.f.y*20,18,18);ctx.fillStyle='#7ee2a0';snk.s.forEach(function(c){ctx.fillRect(c.x*20,c.y*20,18,18)})}
- function step(){var h={x:snk.s[0].x+snk.d.x,y:snk.s[0].y+snk.d.y};if(h.x<0||h.y<0||h.x>14||h.y>14||snk.s.some(function(c){return c.x===h.x&&c.y===h.y})){clearInterval(snk.timer);alert2(p,'Game over! Score '+snk.score);setBest('snake',snk.score);return}snk.s.unshift(h);if(h.x===snk.f.x&&h.y===snk.f.y){snk.score++;p.querySelector('#snScore').textContent=snk.score;food()}else snk.s.pop();draw()}
- p.querySelector('#snStart').addEventListener('click',function(){snk.s=[{x:7,y:7}];snk.d={x:1,y:0};snk.score=0;p.querySelector('#snScore').textContent='0';clearInterval(snk.timer);snk.timer=setInterval(step,140);draw()});
- p.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){var d=b.getAttribute('data-d');snk.d=d==='up'?{x:0,y:-1}:d==='down'?{x:0,y:1}:d==='left'?{x:-1,y:0}:{x:1,y:0}})});
- document.addEventListener('keydown',function(e){if(!p.classList.contains('open'))return;if(e.key==='ArrowUp')snk.d={x:0,y:-1};if(e.key==='ArrowDown')snk.d={x:0,y:1};if(e.key==='ArrowLeft')snk.d={x:-1,y:0};if(e.key==='ArrowRight')snk.d={x:1,y:0}});draw()}
-function alert2(p,msg){var d=document.createElement('p');d.style.fontWeight='700';d.textContent=msg;p.appendChild(d)}
-/* TTT */
-function initTtt(p){var board=Array(9).fill(''),over=false;p.innerHTML='<div class="ttt"></div><p id="ttMsg">Your turn (X)</p><button class="btn-peach" id="ttReset">New game</button>';
- var grid=p.querySelector('.ttt');for(var i=0;i<9;i++){var b=document.createElement('button');b.dataset.i=i;grid.appendChild(b)}
- function win(bd){var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];for(var j=0;j<L.length;j++){var l=L[j];if(bd[l[0]]&&bd[l[0]]===bd[l[1]]&&bd[l[1]]===bd[l[2]])return bd[l[0]]}return bd.every(function(c){return c})?'draw':null}
- function render(){grid.querySelectorAll('button').forEach(function(b,i){b.textContent=board[i]})}
- grid.addEventListener('click',function(e){var i=e.target.dataset.i;if(i===undefined||board[i]||over)return;board[i]='X';var w=win(board);if(!w){var empty=board.map(function(c,ix){return c?'':ix}).filter(function(c){return c!==''});if(empty.length){board[empty[Math.floor(Math.random()*empty.length)]]='O';w=win(board)}}render();if(w){over=true;p.querySelector('#ttMsg').textContent=w==='draw'?'It\'s a draw!':(w==='X'?'🎉 You win!':'Computer wins — try again!');if(w==='X')setBest('ttt',1)}else p.querySelector('#ttMsg').textContent='Your turn (X)'});
- p.querySelector('#ttReset').addEventListener('click',function(){board=Array(9).fill('');over=false;render();p.querySelector('#ttMsg').textContent='Your turn (X)'});render()}
-/* Memory */
-function initMemory(p){var icons=['🍎','🚀','🎸','⚽','🌸','🐶','🍕','🎧'];var deck=icons.concat(icons).sort(function(){return Math.random()-.5});var open=[],matched=0,moves=0,lock=false;
- p.innerHTML='<div class="memgrid"></div><p>Moves: <b id="mmMoves">0</b> · Pairs: <b id="mmPairs">0</b>/8</p><button class="btn-peach" id="mmReset">Shuffle &amp; restart</button>';
- var grid=p.querySelector('.memgrid');deck.forEach(function(ic,ix){var b=document.createElement('button');b.textContent='❓';b.dataset.ic=ic;b.dataset.ix=ix;b.addEventListener('click',function(){if(lock||b.dataset.done||open.indexOf(b)>-1)return;b.textContent=ic;open.push(b);if(open.length===2){moves++;p.querySelector('#mmMoves').textContent=moves;if(open[0].dataset.ic===open[1].dataset.ic){open.forEach(function(x){x.dataset.done='1'});matched++;p.querySelector('#mmPairs').textContent=matched;open=[];if(matched===8){setBest('memory',100-moves);alert2(p,'🎉 Completed in '+moves+' moves!')}}else{lock=true;var o=open;open=[];setTimeout(function(){o.forEach(function(x){if(!x.dataset.done)x.textContent='❓'});lock=false},700)}}});grid.appendChild(b)});
- p.querySelector('#mmReset').addEventListener('click',function(){p.dataset.init='';p.innerHTML='';initMemory(p)})}
-/* Guess */
-function initGuess(p){var n=1+Math.floor(Math.random()*100),tries=0;p.innerHTML='<label>Your guess (1–100)</label><input type="number" id="gnIn" min="1" max="100"><button class="btn-peach" id="gnGo">Guess</button><p id="gnMsg">Tries: 0</p>';
- p.querySelector('#gnGo').addEventListener('click',function(){var v=parseInt(p.querySelector('#gnIn').value,10);if(isNaN(v))return;tries++;var m=v===n?'🎉 Correct in '+tries+' tries!':(v<n?'Too low ↑':'Too high ↓');p.querySelector('#gnMsg').textContent=m+' · Tries: '+tries;if(v===n)setBest('guess',Math.max(1,20-tries))})}
-/* RPS */
-function initRps(p){var wins=0,rounds=0;p.innerHTML='<p><button class="btn-ghost" data-r="Rock">✊ Rock</button> <button class="btn-ghost" data-r="Paper">✋ Paper</button> <button class="btn-ghost" data-r="Scissors">✌️ Scissors</button></p><p id="rpsMsg">Pick one!</p><p>Wins: <b id="rpsWins">0</b></p>';
- p.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-r'),c=['Rock','Paper','Scissors'][Math.floor(Math.random()*3)];rounds++;var res=u===c?'Draw':((u==='Rock'&&c==='Scissors')||(u==='Paper'&&c==='Rock')||(u==='Scissors'&&c==='Paper'))?'You win!':'You lose';if(res==='You win!'){wins++;setBest('rps',wins)}p.querySelector('#rpsMsg').textContent='You: '+u+' · Computer: '+c+' → '+res;p.querySelector('#rpsWins').textContent=wins})})}
-/* Reaction */
-function initReaction(p){p.innerHTML='<div id="rxBox" style="height:150px;border-radius:14px;background:#c0392b;color:#fff;display:grid;place-items:center;font-weight:700;cursor:pointer;padding:12px;text-align:center">Click to start, then wait for green…</div><p id="rxMsg"></p>';
- var box=p.querySelector('#rxBox'),state='idle',t0=0,timer=null;
- box.addEventListener('click',function(){if(state==='idle'){state='wait';box.style.background='#c0392b';box.textContent='Wait for green…';timer=setTimeout(function(){state='go';t0=Date.now();box.style.background='#1e9e57';box.textContent='TAP!'},800+Math.random()*2500)}else if(state==='wait'){clearTimeout(timer);state='idle';box.textContent='Too soon! Click to try again'}else if(state==='go'){var ms=Date.now()-t0;state='idle';box.style.background='#4f46a5';box.textContent=ms+' ms — click to go again';p.querySelector('#rxMsg').textContent='Your reaction: '+ms+' ms';bestLowSave(ms)}});
- function bestLowSave(ms){try{var cur=parseFloat(localStorage.getItem('jd_best_reaction'));if(isNaN(cur)||ms<cur)localStorage.setItem('jd_best_reaction',ms)}catch(e){}renderBest()}}
-/* Sudoku */
-function initSudoku(p){var sol=[5,3,4,6,7,8,9,1,2,6,7,2,1,9,5,3,4,8,1,9,8,3,4,2,5,6,7,8,5,9,7,6,1,4,2,3,4,2,6,8,5,3,7,9,1,7,1,3,9,2,4,8,5,6,9,6,1,5,3,7,2,8,4,2,8,7,4,1,9,6,3,5,3,4,5,2,8,6,1,7,9];
- var given=[1,1,0,0,1,0,0,0,0,1,0,0,1,0,0,0,1,0,1,0,0,0,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,1,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0,1,0,0,0,1,0,1,0,0,0,0,1,0,0,0,1];
- p.innerHTML='<div class="sudoku"></div><p><button class="btn-peach" id="sdCheck">Check</button></p><p id="sdMsg"></p>';var g=p.querySelector('.sudoku');
- sol.forEach(function(v,i){var inp=document.createElement('input');inp.maxLength=1;inp.inputMode='numeric';if(given[i]){inp.value=v;inp.disabled=true;inp.style.background='var(--cream)'}g.appendChild(inp)});
- p.querySelector('#sdCheck').addEventListener('click',function(){var ok=true;g.querySelectorAll('input').forEach(function(inp,i){if(parseInt(inp.value,10)!==sol[i])ok=false});p.querySelector('#sdMsg').textContent=ok?'🎉 Correct! Well done.':'Not yet — some cells are wrong. Keep going!';if(ok)setBest('sudoku',1)})}
-function initGame(id,p){if(id==='snake')initSnake(p);if(id==='ttt')initTtt(p);if(id==='memory')initMemory(p);if(id==='guess')initGuess(p);if(id==='rps')initRps(p);if(id==='reaction')initReaction(p);if(id==='sudoku')initSudoku(p)}
-renderBest();
-/* ---------- STUDIO ---------- */
-function confetti(){var cv=document.getElementById('confettiCv');cv.style.display='block';var ctx=cv.getContext('2d');var ps=[];for(var i=0;i<90;i++)ps.push({x:Math.random()*900,y:-20-Math.random()*200,c:['#f6a87c','#4f46a5','#1d4a3a','#b8912a'][i%4],vy:2+Math.random()*3});var n=0;(function anim(){ctx.clearRect(0,0,900,600);ps.forEach(function(q){q.y+=q.vy;ctx.fillStyle=q.c;ctx.fillRect(q.x,q.y,8,12)});if(++n<110)requestAnimationFrame(anim);else{cv.style.display='none';ctx.clearRect(0,0,900,600)}})()}
-document.getElementById('bdGo').addEventListener('click',function(){var n=document.getElementById('bdName').value||'Friend',m=document.getElementById('bdMsg').value||'Have a wonderful year!';document.getElementById('bdOut').innerHTML='<div style="background:var(--green);color:#f7f3ea;border-radius:14px;padding:20px;text-align:center"><div style="font-size:2rem">🎂</div><h3>Happy Birthday, '+n.replace(/</g,'')+'!</h3><p>'+m.replace(/</g,'')+'</p><small>— with love, from John</small></div>';confetti()});
-var spPrev=document.getElementById('spPrev');
-document.getElementById('spText').addEventListener('input',function(){spPrev.textContent=this.value});
-document.getElementById('spColor').addEventListener('input',function(){spPrev.style.background=this.value});
-document.getElementById('spDl').addEventListener('click',function(){var c=document.createElement('canvas');c.width=c.height=600;var x=c.getContext('2d');x.fillStyle=document.getElementById('spColor').value;x.fillRect(0,0,600,600);x.fillStyle='#fff';x.font='bold 36px sans-serif';x.textAlign='center';var txt=document.getElementById('spText').value||'Hello';x.fillText(txt.slice(0,26),300,290);x.font='20px sans-serif';x.fillText('— John Dhakal',300,340);var a=document.createElement('a');a.download='social-post.png';a.href=c.toDataURL('image/png');a.click()});
-document.getElementById('idGo').addEventListener('click',function(){var n=document.getElementById('idName').value||'John Dhakal',co=document.getElementById('idCourse').value||'B.E. Computer Engineering';document.getElementById('idOut').innerHTML='<div style="border:2px solid var(--violet);border-radius:14px;padding:16px;max-width:320px"><p class="eyebrow">Student ID</p><div style="width:64px;height:64px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:1.6rem">👤</div><h3>'+n.replace(/</g,'')+'</h3><p>'+co.replace(/</g,'')+'<br><small>Valid: 2025–2029</small></p></div>'});
-document.getElementById('qGo').addEventListener('click',function(){var t=document.getElementById('qText').value||'Keep learning, keep building.';document.getElementById('qOut').innerHTML='<div style="background:var(--cream);border-radius:14px;padding:20px;font-family:Georgia,serif;font-style:italic;font-size:1.15rem">“'+t.replace(/</g,'')+'”<br><small style="font-style:normal">— John Dhakal</small></div>'});
-/* ---------- TOOLS ---------- */
-var TOOLS=[
- {id:'char',icon:'🔤',name:'Character Counter',desc:'Count characters as you type.'},
- {id:'word',icon:'📝',name:'Word Counter',desc:'Count words in any text.'},
- {id:'case',icon:'🔠',name:'Case Converter',desc:'UPPER, lower, Title and more.'},
- {id:'tts',icon:'🔊',name:'Text to Speech',desc:'Hear your text read aloud.'},
- {id:'pass',icon:'🔐',name:'Password Generator',desc:'Strong random passwords.'},
- {id:'picker',icon:'🎲',name:'Random Picker',desc:'Pick one option at random.'},
- {id:'color',icon:'🎨',name:'Colour Picker',desc:'Pick a colour, get its codes.'},
- {id:'pomo',icon:'🍅',name:'Pomodoro Timer',desc:'25-minute focus timer.'},
- {id:'qr',icon:'📱',name:'QR Code Generator',desc:'Turn text or a link into a QR code.'},
- {id:'age',icon:'🎂',name:'Age Calculator',desc:'Your exact age from your birth date.'},
- {id:'days',icon:'📅',name:'Days Between Dates',desc:'Count days between two dates.'}];
-document.getElementById('toolGrid').innerHTML=TOOLS.map(function(t){return '<div class="card"><h3>'+t.icon+' '+t.name+'</h3><p>'+t.desc+'</p><button class="btn-ghost" data-open="tool-'+t.id+'">Open tool</button><div class="panel" id="tool-'+t.id+'"></div></div>'}).join('');
-document.querySelectorAll('#toolGrid [data-open]').forEach(function(b){b.addEventListener('click',function(){var p=document.getElementById(b.getAttribute('data-open'));p.classList.toggle('open');if(p.classList.contains('open')&&!p.dataset.init){p.dataset.init='1';initTool(b.getAttribute('data-open').replace('tool-',''),p)}})});
-function ta(p,ph){return '<textarea rows="4" placeholder="'+(ph||'Type here…')+'"></textarea>'}
-function initTool(id,p){
- if(id==='char'){p.innerHTML=ta(p)+'<p>Characters: <b>0</b> · No spaces: <b>0</b></p>';var t=p.querySelector('textarea');t.addEventListener('input',function(){p.querySelectorAll('b')[0].textContent=t.value.length;p.querySelectorAll('b')[1].textContent=t.value.replace(/\s/g,'').length})}
- if(id==='word'){p.innerHTML=ta(p)+'<p>Words: <b>0</b></p>';var t2=p.querySelector('textarea');t2.addEventListener('input',function(){p.querySelector('b').textContent=(t2.value.trim().match(/\S+/g)||[]).length})}
- if(id==='case'){p.innerHTML=ta(p)+'<p><button class="btn-ghost" data-c="up">UPPER</button> <button class="btn-ghost" data-c="low">lower</button> <button class="btn-ghost" data-c="title">Title</button> <button class="btn-ghost" data-c="sent">Sentence</button></p>';var t3=p.querySelector('textarea');p.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-c'),v=t3.value;if(m==='up')v=v.toUpperCase();if(m==='low')v=v.toLowerCase();if(m==='title')v=v.replace(/\w\S*/g,function(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()});if(m==='sent')v=v.charAt(0).toUpperCase()+v.slice(1);t3.value=v})})}
- if(id==='tts'){p.innerHTML=ta(p,'Text to read aloud…')+'<button class="btn-peach">🔊 Speak</button>';p.querySelector('button').addEventListener('click',function(){var u=new SpeechSynthesisUtterance(p.querySelector('textarea').value);speechSynthesis.speak(u)})}
- if(id==='pass'){p.innerHTML='<label>Length</label><input type="number" value="14" min="6" max="40"><button class="btn-peach">Generate</button><p style="word-break:break-all;font-weight:700"></p>';p.querySelector('button').addEventListener('click',function(){var len=parseInt(p.querySelector('input').value,10)||14,chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%',out='';for(var i=0;i<len;i++)out+=chars[Math.floor(Math.random()*chars.length)];p.querySelector('p').textContent=out})}
- if(id==='picker'){p.innerHTML='<label>Options (one per line)</label>'+ta(p,'Pizza\nMomo\nBurger')+'<button class="btn-peach">Pick one</button><p style="font-weight:700"></p>';p.querySelector('button').addEventListener('click',function(){var opts=p.querySelector('textarea').value.split('\n').filter(function(s){return s.trim()});p.querySelector('p').textContent=opts.length?'🎉 '+opts[Math.floor(Math.random()*opts.length)]:'Add some options first!'})}
- if(id==='color'){p.innerHTML='<input type="color" value="#4f46a5" style="height:56px"><p></p>';var ci=p.querySelector('input');function upd(){var hex=ci.value,r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b2=parseInt(hex.slice(5,7),16);p.querySelector('p').innerHTML='HEX <b>'+hex+'</b> · RGB <b>rgb('+r+', '+g+', '+b2+')</b>'}ci.addEventListener('input',upd);upd()}
- if(id==='pomo'){p.innerHTML='<p style="font-size:2.2rem;font-family:Oswald" id="pmT">25:00</p><p><button class="btn-peach" id="pmStart">Start</button> <button class="btn-ghost" id="pmPause">Pause</button> <button class="btn-ghost" id="pmReset">Reset</button></p>';var left=1500,tm=null;function show(){var m=Math.floor(left/60),s=left%60;p.querySelector('#pmT').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s}p.querySelector('#pmStart').addEventListener('click',function(){if(tm)return;tm=setInterval(function(){if(left>0){left--;show()}else{clearInterval(tm);tm=null;p.querySelector('#pmT').textContent='⏰ Done!'}},1000)});p.querySelector('#pmPause').addEventListener('click',function(){clearInterval(tm);tm=null});p.querySelector('#pmReset').addEventListener('click',function(){clearInterval(tm);tm=null;left=1500;show()});show()}
- if(id==='qr'){p.innerHTML='<label>Text or link</label><input value="https://johndhakal.com.np"><button class="btn-peach">Generate QR</button><div style="margin-top:10px"></div>';p.querySelector('button').addEventListener('click',function(){var v=encodeURIComponent(p.querySelector('input').value);p.querySelector('div').innerHTML='<img alt="QR code" width="180" height="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data='+v+'">'})}
- if(id==='age'){p.innerHTML='<label>Date of birth</label><input type="date"><button class="btn-peach">Calculate</button><p></p>';p.querySelector('button').addEventListener('click',function(){var v=p.querySelector('input').value;if(!v)return;var d=new Date(v),now=new Date(),y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth();if(m<0||(m===0&&now.getDate()<d.getDate()))y--;p.querySelector('p').textContent='You are '+y+' years old.'})}
- if(id==='days'){p.innerHTML='<label>From</label><input type="date" id="d1"><label>To</label><input type="date" id="d2"><button class="btn-peach">Count days</button><p></p>';p.querySelector('button').addEventListener('click',function(){var a=p.querySelector('#d1').value,b=p.querySelector('#d2').value;if(!a||!b)return;var diff=Math.round(Math.abs(new Date(b)-new Date(a))/86400000);p.querySelector('p').textContent=diff+' day'+(diff===1?'':'s')+' between the dates.'})}
-}
-/* ---------- GUEST ---------- */
-var starter=[{n:'A friend (example)',m:'Proud of how far you\'ve come — keep building!',t:'Support'},{n:'A classmate (example)',m:'The game arcade is addictive. Snake high score is mine next!',t:'Just saying hi'}];
+var skills=[['Python',80],['Django',70],['HTML and CSS',85],['JavaScript',70],['C++',60]];
+document.getElementById('skills').innerHTML=skills.map(function(s){return '<p style="margin:12px 0 4px"><b>'+s[0]+'</b> — <span class="mono">'+s[1]+'%</span></p><div class="bar"><i style="width:'+s[1]+'%"></i></div>'}).join('');
+var goals=[['Learn Python and Django every day',65],['Build a project every month',50],['Read a little every day',40],['Take care of health',55],['Never stop learning',90]];
+document.getElementById('goalList').innerHTML=goals.map(function(g){return '<p style="margin:12px 0 4px"><b>'+g[0]+'</b> — <span class="mono">'+g[1]+'%</span></p><div class="bar"><i style="width:'+g[1]+'%"></i></div>'}).join('');
+var starter=[{n:'A friend (example)',m:'Proud of how far you have come — keep building!',t:'Support'},{n:'A classmate (example)',m:'The converters are handy. The unit one saved my homework.',t:'Just saying hi'}];
 function loadNotes(){try{return JSON.parse(localStorage.getItem('jd_notes')||'[]')}catch(e){return[]}}
-function renderNotes(){var all=loadNotes().concat(starter);document.getElementById('guestWall').innerHTML=all.map(function(n){return '<div class="card"><span class="tag">'+n.t+'</span><p>“'+String(n.m).replace(/</g,'')+'”</p><small style="color:var(--muted)">— '+String(n.n).replace(/</g,'')+'</small></div>'}).join('')}
+function renderNotes(){var all=loadNotes().concat(starter);document.getElementById('guestWall').innerHTML=all.map(function(n){return '<div class="card"><span class="tag">'+n.t+'</span><p>“'+String(n.m).replace(/</g,'')+'”</p><small class="muted">— '+String(n.n).replace(/</g,'')+'</small></div>'}).join('')}
 document.getElementById('guestForm').addEventListener('submit',function(e){e.preventDefault();var notes=loadNotes();notes.unshift({n:document.getElementById('gName').value||'Anonymous',m:document.getElementById('gMsg').value,t:document.getElementById('gType').value});try{localStorage.setItem('jd_notes',JSON.stringify(notes))}catch(err){}this.reset();renderNotes()});
 renderNotes();
-/* contact */
 document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('cThanks').style.display='block';this.reset()});
+
+/* ---------- CONVERTERS ---------- */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(n){if(!isFinite(n))return '—';var a=Math.abs(n);if(a!==0&&(a>=1e12||a<1e-6))return n.toExponential(6);return Number(n.toPrecision(10)).toLocaleString('en-US',{maximumFractionDigits:8})}
+function downloadBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function copyText(txt,btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){if(btn)btn.textContent='Copied'})}else{var t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);if(btn)btn.textContent='Copied'}}
+
+/* Generic two-unit converter: units are [label, factor-in-base-unit] */
+function unitTool(panel,units,baseLabel){
+  panel.innerHTML='<label for="uIn">Value in <span id="uFromLbl">'+units[0][0]+'</span></label>'+
+  '<input id="uIn" type="number" step="any" value="1">'+
+  '<div class="kv"><div><label for="uFrom">From</label><select id="uFrom">'+units.map(function(u,i){return '<option value="'+i+'">'+u[0]+'</option>'}).join('')+'</select></div>'+
+  '<div><label for="uTo">To</label><select id="uTo">'+units.map(function(u,i){return '<option value="'+i+'"'+(i===1?' selected':'')+'>'+u[0]+'</option>'}).join('')+'</select></div></div>'+
+  '<p><button class="btn-ghost" id="uSwap">Swap units</button></p>'+
+  '<div class="result"><div class="muted" style="font-size:13px">Result</div><div class="big mono" id="uOut">—</div><div class="muted mono" style="font-size:13px" id="uEq"></div></div>';
+  var inp=panel.querySelector('#uIn'),from=panel.querySelector('#uFrom'),to=panel.querySelector('#uTo'),out=panel.querySelector('#uOut'),eq=panel.querySelector('#uEq');
+  function calc(){var v=parseFloat(inp.value);if(isNaN(v)){out.textContent='—';eq.textContent='';return}
+    var base=v*units[+from.value][1],r=base/units[+to.value][1];
+    out.textContent=fmt(r)+' '+units[+to.value][0];
+    eq.textContent=fmt(v)+' '+units[+from.value][0]+' = '+fmt(r)+' '+units[+to.value][0]+'  ·  base: '+baseLabel;
+    panel.querySelector('#uFromLbl').textContent=units[+from.value][0];}
+  [inp,from,to].forEach(function(e){e.addEventListener('input',calc)});
+  panel.querySelector('#uSwap').addEventListener('click',function(){var t=from.value;from.value=to.value;to.value=t;calc()});
+  calc();
+}
+
+var TOOLS=[
+/* Units */
+{g:'Units',id:'length',name:'Length',desc:'Metres, kilometres, miles, feet and inches.',run:function(p){unitTool(p,[['Metre (m)',1],['Kilometre (km)',1000],['Centimetre (cm)',0.01],['Millimetre (mm)',0.001],['Mile (mi)',1609.344],['Yard (yd)',0.9144],['Foot (ft)',0.3048],['Inch (in)',0.0254]],'metres')}},
+{g:'Units',id:'weight',name:'Weight',desc:'Kilograms, grams, pounds and ounces.',run:function(p){unitTool(p,[['Kilogram (kg)',1],['Gram (g)',0.001],['Milligram (mg)',0.000001],['Pound (lb)',0.45359237],['Ounce (oz)',0.028349523125],['Tonne (t)',1000]],'kilograms')}},
+{g:'Units',id:'temperature',name:'Temperature',desc:'Celsius, Fahrenheit and Kelvin.',run:function(p){
+  p.innerHTML='<label for="tIn">Degrees</label><input id="tIn" type="number" step="any" value="0">'+
+  '<div class="kv"><div><label for="tFrom">From</label><select id="tFrom"><option value="C">Celsius (°C)</option><option value="F">Fahrenheit (°F)</option><option value="K">Kelvin (K)</option></select></div>'+
+  '<div><label for="tTo">To</label><select id="tTo"><option value="C">Celsius (°C)</option><option value="F" selected>Fahrenheit (°F)</option><option value="K">Kelvin (K)</option></select></div></div>'+
+  '<div class="result"><div class="muted" style="font-size:13px">Result</div><div class="big mono" id="tOut">—</div></div>';
+  var inp=p.querySelector('#tIn'),from=p.querySelector('#tFrom'),to=p.querySelector('#tTo'),out=p.querySelector('#tOut');
+  function calc(){var v=parseFloat(inp.value);if(isNaN(v)){out.textContent='—';return}
+    var c=from.value==='C'?v:from.value==='F'?(v-32)*5/9:v-273.15;
+    var r=to.value==='C'?c:to.value==='F'?c*9/5+32:c+273.15;
+    out.textContent=fmt(r)+' °'+to.value;}
+  [inp,from,to].forEach(function(e){e.addEventListener('input',calc)});calc();}},
+{g:'Units',id:'speed',name:'Speed',desc:'Kilometres per hour, metres per second and miles per hour.',run:function(p){unitTool(p,[['Kilometre per hour (km/h)',1],['Metre per second (m/s)',3.6],['Mile per hour (mph)',1.609344],['Knot (kn)',1.852]],'km/h')}},
+{g:'Units',id:'area',name:'Area',desc:'Square metres, hectares, acres and square feet.',run:function(p){unitTool(p,[['Square metre (m²)',1],['Square kilometre (km²)',1e6],['Hectare (ha)',10000],['Acre (ac)',4046.8564224],['Square foot (ft²)',0.09290304],['Square inch (in²)',0.00064516]],'square metres')}},
+{g:'Units',id:'volume',name:'Volume',desc:'Litres, millilitres, cubic metres, cups and gallons.',run:function(p){unitTool(p,[['Litre (L)',1],['Millilitre (mL)',0.001],['Cubic metre (m³)',1000],['US gallon (gal)',3.785411784],['US cup',0.2365882365],['US fluid ounce (fl oz)',0.0295735295625]],'litres')}},
+{g:'Units',id:'data',name:'Data size',desc:'Bytes, kilobytes, megabytes, gigabytes and terabytes.',run:function(p){unitTool(p,[['Byte (B)',1],['Kilobyte (KB)',1024],['Megabyte (MB)',1048576],['Gigabyte (GB)',1073741824],['Terabyte (TB)',1099511627776]],'bytes')}},
+
+/* Numbers */
+{g:'Numbers',id:'base',name:'Number base',desc:'Binary, octal, decimal and hexadecimal, all at once.',run:function(p){
+  p.innerHTML='<label for="bIn">Number</label><input id="bIn" value="42"><label for="bBase">That number is in</label><select id="bBase"><option value="2">Binary (base 2)</option><option value="8">Octal (base 8)</option><option value="10" selected>Decimal (base 10)</option><option value="16">Hexadecimal (base 16)</option></select><div class="result"><dl class="kv" style="margin:0"><div><dt>Binary</dt><dd class="mono" id="bBin">—</dd></div><div><dt>Octal</dt><dd class="mono" id="bOct">—</dd></div><div><dt>Decimal</dt><dd class="mono" id="bDec">—</dd></div><div><dt>Hexadecimal</dt><dd class="mono" id="bHex">—</dd></div></dl></div><p class="muted" style="font-size:13px">Whole numbers only. Hex digits may use a–f.</p>';
+  var inp=p.querySelector('#bIn'),base=p.querySelector('#bBase');
+  function calc(){var s=inp.value.trim();var n=parseInt(s,parseInt(base.value,10));
+    if(isNaN(n)){['bBin','bOct','bDec','bHex'].forEach(function(id){p.querySelector('#'+id).textContent='—'});return}
+    p.querySelector('#bBin').textContent=n.toString(2);p.querySelector('#bOct').textContent=n.toString(8);
+    p.querySelector('#bDec').textContent=n.toString(10);p.querySelector('#bHex').textContent=n.toString(16).toUpperCase();}
+  [inp,base].forEach(function(e){e.addEventListener('input',calc)});calc();}},
+{g:'Numbers',id:'roman',name:'Roman numerals',desc:'Numbers to Roman numerals, and back.',run:function(p){
+  p.innerHTML='<label for="rNum">Number (1–3999)</label><input id="rNum" type="number" min="1" max="3999" value="2026"><button class="btn" id="rToRoman">To Roman</button><div class="result"><div class="big mono" id="rOut">MMXXVI</div></div>'+
+  '<label for="rRom" style="margin-top:16px">Roman numeral</label><input id="rRom" value="MMXXVI"><button class="btn" id="rToNum">To number</button><div class="result"><div class="big mono" id="rOut2">2026</div></div>';
+  var table=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+  p.querySelector('#rToRoman').addEventListener('click',function(){var n=parseInt(p.querySelector('#rNum').value,10);
+    if(isNaN(n)||n<1||n>3999){p.querySelector('#rOut').textContent='Enter a number from 1 to 3999';return}
+    var out='';table.forEach(function(pair){while(n>=pair[0]){out+=pair[1];n-=pair[0]}});p.querySelector('#rOut').textContent=out});
+  p.querySelector('#rToNum').addEventListener('click',function(){var s=p.querySelector('#rRom').value.trim().toUpperCase();
+    if(!/^(M{0,3})(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(s)||!s){p.querySelector('#rOut2').textContent='Not a valid Roman numeral';return}
+    var map={I:1,V:5,X:10,L:50,C:100,D:500,M:1000},total=0,prev=0;
+    for(var i=s.length-1;i>=0;i--){var v=map[s[i]];if(v<prev)total-=v;else{total+=v;prev=v}}
+    p.querySelector('#rOut2').textContent=total;});}},
+{g:'Numbers',id:'words',name:'Number to words',desc:'Write a number out in English words.',run:function(p){
+  p.innerHTML='<label for="wIn">Number (0 – 999,999,999)</label><input id="wIn" type="number" min="0" max="999999999" value="2026"><button class="btn" id="wGo">To words</button><div class="result"><div class="big" id="wOut" style="font-size:18px">two thousand twenty-six</div></div>';
+  var ones=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  var tens=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  function under1000(n){var out='';if(n>=100){out+=ones[Math.floor(n/100)]+' hundred';n%=100;if(n)out+=' '}if(n>=20){out+=tens[Math.floor(n/10)];if(n%10)out+='-'+ones[n%10]}else if(n>0){out+=ones[n]}return out}
+  function words(n){if(n===0)return 'zero';var parts=[];var scales=[[1e9,'billion'],[1e6,'million'],[1e3,'thousand']];
+    scales.forEach(function(sc){if(n>=sc[0]){parts.push(under1000(Math.floor(n/sc[0]))+' '+sc[1]);n%=sc[0]}});if(n)parts.push(under1000(n));return parts.join(' ')}
+  p.querySelector('#wGo').addEventListener('click',function(){var n=parseInt(p.querySelector('#wIn').value,10);
+    p.querySelector('#wOut').textContent=isNaN(n)||n<0||n>999999999?'Enter a number from 0 to 999,999,999':words(n)});}},
+{g:'Numbers',id:'timestamp',name:'Timestamp',desc:'Unix time to a date, and a date to Unix time.',run:function(p){
+  p.innerHTML='<label for="tsUnix">Unix timestamp (seconds)</label><input id="tsUnix" type="number" value="1796569200"><button class="btn" id="tsToDate">To date</button><div class="result"><div class="mono" id="tsDateOut">—</div><div class="muted" style="font-size:13px">Shown in Asia/Kathmandu time</div></div>'+
+  '<label for="tsDate" style="margin-top:16px">Date and time</label><input id="tsDate" type="datetime-local"><button class="btn" id="tsToUnix">To timestamp</button><div class="result"><div class="big mono" id="tsUnixOut">—</div></div>'+
+  '<p style="margin-top:16px"><button class="btn-ghost" id="tsNow">Use the current time</button></p>';
+  p.querySelector('#tsToDate').addEventListener('click',function(){var v=parseInt(p.querySelector('#tsUnix').value,10);
+    if(isNaN(v)){p.querySelector('#tsDateOut').textContent='Enter a number';return}
+    var d=new Date(v*1000);p.querySelector('#tsDateOut').textContent=d.toLocaleString('en-GB',{timeZone:'Asia/Kathmandu',dateStyle:'full',timeStyle:'medium'})+'  ·  '+d.toISOString()});
+  p.querySelector('#tsToUnix').addEventListener('click',function(){var v=p.querySelector('#tsDate').value;if(!v)return;
+    p.querySelector('#tsUnixOut').textContent=Math.floor(new Date(v).getTime()/1000)});
+  p.querySelector('#tsNow').addEventListener('click',function(){var now=new Date();p.querySelector('#tsUnix').value=Math.floor(now.getTime()/1000);
+    var local=new Date(now.getTime()-now.getTimezoneOffset()*60000);p.querySelector('#tsDate').value=local.toISOString().slice(0,16)});}},
+/* Text and data */
+{g:'Text and data',id:'csv2json',name:'CSV to JSON',desc:'Paste comma-separated values, get JSON.',run:function(p){
+  p.innerHTML='<label for="cjIn">CSV — first row is the header</label><textarea id="cjIn" rows="6">name,age,city&#10;Asha,19,Pokhara&#10;Maya,20,Butwal</textarea><button class="btn" id="cjGo">Convert to JSON</button><div class="result"><pre class="mono" id="cjOut" style="white-space:pre-wrap;margin:0">—</pre></div><p><button class="btn-ghost" id="cjCopy">Copy result</button></p>';
+  function parseCSV(text){var rows=[],row=[],cur='',q=false;for(var i=0;i<text.length;i++){var c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(cur);cur=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}else cur+=c}
+    if(cur!==''||row.length){row.push(cur);rows.push(row)}return rows.filter(function(r){return r.length>1||r[0]!==''})}
+  p.querySelector('#cjGo').addEventListener('click',function(){try{var rows=parseCSV(p.querySelector('#cjIn').value);if(rows.length<2){p.querySelector('#cjOut').textContent='Add a header row and at least one data row.';return}
+    var head=rows[0];var out=rows.slice(1).map(function(r){var o={};head.forEach(function(h,i){o[h.trim()]=r[i]!==undefined?r[i].trim():''});return o});
+    p.querySelector('#cjOut').textContent=JSON.stringify(out,null,2)}catch(e){p.querySelector('#cjOut').textContent='Could not parse that CSV: '+e.message}});
+  p.querySelector('#cjCopy').addEventListener('click',function(){copyText(p.querySelector('#cjOut').textContent,this)});}},
+{g:'Text and data',id:'json2csv',name:'JSON to CSV',desc:'A JSON array of objects, back to CSV.',run:function(p){
+  p.innerHTML='<label for="jcIn">JSON array</label><textarea id="jcIn" rows="6">[{"name":"John","age":19},{"name":"Maya","age":20}]</textarea><button class="btn" id="jcGo">Convert to CSV</button><div class="result"><pre class="mono" id="jcOut" style="white-space:pre-wrap;margin:0">—</pre></div><p><button class="btn-ghost" id="jcCopy">Copy result</button></p>';
+  p.querySelector('#jcGo').addEventListener('click',function(){try{var data=JSON.parse(p.querySelector('#jcIn').value);
+    if(!Array.isArray(data)||!data.length||typeof data[0]!=='object'){p.querySelector('#jcOut').textContent='Enter a JSON array of objects.';return}
+    var keys=Object.keys(data[0]);function cell(v){v=v===null||v===undefined?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+    var lines=[keys.join(',')].concat(data.map(function(o){return keys.map(function(k){return cell(o[k])}).join(',')}));
+    p.querySelector('#jcOut').textContent=lines.join('\n')}catch(e){p.querySelector('#jcOut').textContent='Could not parse that JSON: '+e.message}});
+  p.querySelector('#jcCopy').addEventListener('click',function(){copyText(p.querySelector('#jcOut').textContent,this)});}},
+{g:'Text and data',id:'base64',name:'Base64 encode and decode',desc:'Text to Base64, and Base64 back to text.',run:function(p){
+  p.innerHTML='<label for="b64In">Text or Base64</label><textarea id="b64In" rows="4">Hello, world</textarea><p><button class="btn" id="b64Enc">Encode</button> <button class="btn-ghost" id="b64Dec">Decode</button></p><div class="result"><pre class="mono" id="b64Out" style="white-space:pre-wrap;word-break:break-all;margin:0">—</pre></div><p><button class="btn-ghost" id="b64Copy">Copy result</button></p>';
+  function enc(s){return btoa(unescape(encodeURIComponent(s)))}
+  function dec(s){return decodeURIComponent(escape(atob(s.trim())))}
+  p.querySelector('#b64Enc').addEventListener('click',function(){try{p.querySelector('#b64Out').textContent=enc(p.querySelector('#b64In').value)}catch(e){p.querySelector('#b64Out').textContent='Could not encode that text.'}});
+  p.querySelector('#b64Dec').addEventListener('click',function(){try{p.querySelector('#b64Out').textContent=dec(p.querySelector('#b64In').value)}catch(e){p.querySelector('#b64Out').textContent='That is not valid Base64.'}});
+  p.querySelector('#b64Copy').addEventListener('click',function(){copyText(p.querySelector('#b64Out').textContent,this)});}},
+{g:'Text and data',id:'url',name:'URL encode and decode',desc:'Make text safe for a web address, or undo it.',run:function(p){
+  p.innerHTML='<label for="uIn2">Text or URL</label><textarea id="uIn2" rows="4">hello world &amp; friends?</textarea><p><button class="btn" id="uEnc">Encode</button> <button class="btn-ghost" id="uDec">Decode</button></p><div class="result"><pre class="mono" id="uOut2" style="white-space:pre-wrap;word-break:break-all;margin:0">—</pre></div><p><button class="btn-ghost" id="uCopy">Copy result</button></p>';
+  p.querySelector('#uEnc').addEventListener('click',function(){p.querySelector('#uOut2').textContent=encodeURIComponent(p.querySelector('#uIn2').value)});
+  p.querySelector('#uDec').addEventListener('click',function(){try{p.querySelector('#uOut2').textContent=decodeURIComponent(p.querySelector('#uIn2').value)}catch(e){p.querySelector('#uOut2').textContent='That is not valid encoded text.'}});
+  p.querySelector('#uCopy').addEventListener('click',function(){copyText(p.querySelector('#uOut2').textContent,this)});}},
+{g:'Text and data',id:'case',name:'Case converter',desc:'Upper, lower, title and sentence case.',run:function(p){
+  p.innerHTML='<label for="cIn">Text</label><textarea id="cIn" rows="4">the quick brown fox</textarea><p><button class="btn-ghost" data-c="up">Upper case</button> <button class="btn-ghost" data-c="low">Lower case</button> <button class="btn-ghost" data-c="title">Title case</button> <button class="btn-ghost" data-c="sent">Sentence case</button></p><div class="result"><pre id="cOut" style="white-space:pre-wrap;margin:0">—</pre></div>';
+  var t=p.querySelector('#cIn');
+  p.querySelectorAll('[data-c]').forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-c'),v=t.value;
+    if(m==='up')v=v.toUpperCase();if(m==='low')v=v.toLowerCase();
+    if(m==='title')v=v.replace(/\w\S*/g,function(w){return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()});
+    if(m==='sent')v=v.charAt(0).toUpperCase()+v.slice(1);
+    p.querySelector('#cOut').textContent=v;});});}},
+{g:'Text and data',id:'markdown',name:'Markdown to HTML',desc:'Basic Markdown — headings, bold, lists and links.',run:function(p){
+  p.innerHTML='<label for="mIn">Markdown</label><textarea id="mIn" rows="7"># Hello&#10;&#10;This is **bold** and this is *italic*.&#10;&#10;- one&#10;- two&#10;&#10;[John\'s site](https://johndhakal.com.np)</textarea><button class="btn" id="mGo">Convert to HTML</button><div class="result"><div id="mPrev" style="margin-bottom:12px">—</div><pre class="mono" id="mOut" style="white-space:pre-wrap;word-break:break-all;margin:0">—</pre></div><p><button class="btn-ghost" id="mCopy">Copy HTML</button></p>';
+  function md(src){var lines=esc(src).split('\n'),html='',inList=false;
+    function inline(s){return s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
+    lines.forEach(function(line){var m=line.match(/^(#{1,3})\s+(.*)$/);
+      if(m){if(inList){html+='</ul>';inList=false}html+='<h'+m[1].length+'>'+inline(m[2])+'</h'+m[1].length+'>';return}
+      if(/^\s*[-*]\s+/.test(line)){if(!inList){html+='<ul>';inList=true}html+='<li>'+inline(line.replace(/^\s*[-*]\s+/,''))+'</li>';return}
+      if(inList){html+='</ul>';inList=false}
+      if(line.trim())html+='<p>'+inline(line)+'</p>';});
+    if(inList)html+='</ul>';return html}
+  p.querySelector('#mGo').addEventListener('click',function(){var h=md(p.querySelector('#mIn').value);p.querySelector('#mPrev').innerHTML=h;p.querySelector('#mOut').textContent=h});
+  p.querySelector('#mCopy').addEventListener('click',function(){copyText(p.querySelector('#mOut').textContent,this)});}},
+
+/* Colour and code */
+{g:'Colour and code',id:'hexrgb',name:'HEX, RGB and HSL',desc:'One colour, three ways — they stay in sync.',run:function(p){
+  p.innerHTML='<div class="kv"><div><label for="hxIn">HEX</label><input id="hxIn" class="mono" value="#1d4a3a"></div><div><label for="rgbIn">RGB</label><input id="rgbIn" class="mono" value="29, 74, 58"></div></div>'+
+  '<label for="hslIn">HSL</label><input id="hslIn" class="mono" value="158, 44%, 20%">'+
+  '<div class="result"><div style="display:flex;gap:12px;align-items:center"><div id="hxSw" style="width:48px;height:48px;border-radius:8px;border:1px solid var(--line);background:#1d4a3a"></div><div><div class="mono" id="hxOut">#1d4a3a</div><div class="muted" style="font-size:13px">The swatch updates as you type</div></div></div></div>';
+  var hx=p.querySelector('#hxIn'),rgb=p.querySelector('#rgbIn'),hsl=p.querySelector('#hslIn');
+  function rgbToHsl(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0;
+    if(mx!==mn){var d=mx-mn;s=l>0.5?d/(2-mx-mn):d/(mx+mn);if(mx===r)h=(g-b)/d+(g<b?6:0);else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60}
+    return [Math.round(h),Math.round(s*100),Math.round(l*100)]}
+  function hslToRgb(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;
+    if(h<60){r=c;g=x}else if(h<120){r=x;g=c}else if(h<180){g=c;b=x}else if(h<240){g=x;b=c}else if(h<300){r=x;b=c}else{r=c;b=x}
+    return [Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)]}
+  function setFromRgb(r,g,b){var hex='#'+[r,g,b].map(function(v){return v.toString(16).padStart(2,'0')}).join('');
+    hx.value=hex;rgb.value=r+', '+g+', '+b;var h=rgbToHsl(r,g,b);hsl.value=h[0]+', '+h[1]+'%, '+h[2]+'%';
+    p.querySelector('#hxOut').textContent=hex;p.querySelector('#hxSw').style.background=hex}
+  hx.addEventListener('input',function(){var m=/^#?([0-9a-fA-F]{6})$/.exec(hx.value.trim());if(!m)return;
+    var r=parseInt(m[1].slice(0,2),16),g=parseInt(m[1].slice(2,4),16),b=parseInt(m[1].slice(4,6),16);setFromRgb(r,g,b)});
+  rgb.addEventListener('input',function(){var parts=rgb.value.split(',').map(function(s){return parseInt(s.trim(),10)});
+    if(parts.length===3&&parts.every(function(v){return !isNaN(v)&&v>=0&&v<=255}))setFromRgb(parts[0],parts[1],parts[2])});
+  hsl.addEventListener('input',function(){var parts=hsl.value.replace(/%/g,'').split(',').map(function(s){return parseFloat(s.trim())});
+    if(parts.length===3&&parts.every(function(v){return !isNaN(v)})){var c=hslToRgb(parts[0],parts[1],parts[2]);setFromRgb(c[0],c[1],c[2])}});}},
+{g:'Colour and code',id:'cmyk',name:'RGB to CMYK',desc:'Screen colour to print colour, and back.',run:function(p){
+  p.innerHTML='<label for="ckRgb">RGB (r, g, b)</label><input id="ckRgb" class="mono" value="29, 74, 58"><button class="btn" id="ckToCmyk">To CMYK</button><div class="result"><div class="mono" id="ckOut">C 61% · M 0% · Y 22% · K 71%</div></div>'+
+  '<label for="ckCmyk" style="margin-top:16px">CMYK (c, m, y, k — percent)</label><input id="ckCmyk" class="mono" value="61, 0, 22, 71"><button class="btn" id="ckToRgb">To RGB</button><div class="result"><div class="mono" id="ckOut2">rgb(29, 74, 58)</div></div>';
+  p.querySelector('#ckToCmyk').addEventListener('click',function(){var parts=p.querySelector('#ckRgb').value.split(',').map(function(s){return parseInt(s.trim(),10)});
+    if(parts.length!==3||parts.some(function(v){return isNaN(v)||v<0||v>255})){p.querySelector('#ckOut').textContent='Enter three numbers from 0 to 255.';return}
+    var r=parts[0]/255,g=parts[1]/255,b=parts[2]/255,k=1-Math.max(r,g,b);
+    var c=k===1?0:(1-r-k)/(1-k),m=k===1?0:(1-g-k)/(1-k),y=k===1?0:(1-b-k)/(1-k);
+    p.querySelector('#ckOut').textContent='C '+Math.round(c*100)+'% · M '+Math.round(m*100)+'% · Y '+Math.round(y*100)+'% · K '+Math.round(k*100)+'%'});
+  p.querySelector('#ckToRgb').addEventListener('click',function(){var parts=p.querySelector('#ckCmyk').value.split(',').map(function(s){return parseFloat(s.trim())/100});
+    if(parts.length!==4||parts.some(function(v){return isNaN(v)||v<0||v>1})){p.querySelector('#ckOut2').textContent='Enter four percentages from 0 to 100.';return}
+    var r=Math.round(255*(1-parts[0])*(1-parts[3])),g=Math.round(255*(1-parts[1])*(1-parts[3])),b=Math.round(255*(1-parts[2])*(1-parts[3]));
+    p.querySelector('#ckOut2').textContent='rgb('+r+', '+g+', '+b+')'});}},
+{g:'Colour and code',id:'pxrem',name:'Pixels to rem',desc:'px and rem, at any base font size.',run:function(p){
+  p.innerHTML='<label for="prBase">Base font size (px)</label><input id="prBase" type="number" value="16" min="1">'+
+  '<div class="kv"><div><label for="prPx">Pixels</label><input id="prPx" type="number" step="any" value="24"></div><div><label for="prRem">Rem</label><input id="prRem" type="number" step="any" value="1.5"></div></div>'+
+  '<div class="result"><div class="mono" id="prOut">24 px = 1.5 rem at a 16 px base</div></div>';
+  var base=p.querySelector('#prBase'),px=p.querySelector('#prPx'),rem=p.querySelector('#prRem'),out=p.querySelector('#prOut');
+  function fromPx(){var b=parseFloat(base.value)||16,v=parseFloat(px.value);if(isNaN(v)){out.textContent='—';return}
+    rem.value=+(v/b).toFixed(4);out.textContent=v+' px = '+rem.value+' rem at a '+b+' px base'}
+  function fromRem(){var b=parseFloat(base.value)||16,v=parseFloat(rem.value);if(isNaN(v)){out.textContent='—';return}
+    px.value=+(v*b).toFixed(2);out.textContent=px.value+' px = '+v+' rem at a '+b+' px base'}
+  px.addEventListener('input',fromPx);rem.addEventListener('input',fromRem);base.addEventListener('input',fromPx);}},
+/* Images */
+{g:'Images',id:'imgconvert',name:'Image converter',desc:'PNG, JPEG or WebP — convert and download.',run:function(p){
+  p.innerHTML='<label for="icFile">Choose an image</label><input id="icFile" type="file" accept="image/*">'+
+  '<img class="preview" id="icPrev" alt="Chosen image preview" style="display:none">'+
+  '<div class="kv"><div><label for="icFmt">Convert to</label><select id="icFmt"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></div>'+
+  '<div><label for="icQ">Quality (JPEG and WebP)</label><input id="icQ" type="number" min="0.1" max="1" step="0.05" value="0.9"></div></div>'+
+  '<p><button class="btn" id="icGo" disabled>Convert and download</button></p><p class="muted" style="font-size:13px">The image never leaves this device — conversion happens on this page.</p>';
+  var file=null,img=new Image();
+  p.querySelector('#icFile').addEventListener('change',function(e){file=e.target.files[0];if(!file)return;
+    var url=URL.createObjectURL(file);img.onload=function(){var prev=p.querySelector('#icPrev');prev.src=url;prev.style.display='block';p.querySelector('#icGo').disabled=false};
+    img.src=url});
+  p.querySelector('#icGo').addEventListener('click',function(){if(!file)return;
+    var c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;
+    var x=c.getContext('2d');if(p.querySelector('#icFmt').value==='image/jpeg'){x.fillStyle='#ffffff';x.fillRect(0,0,c.width,c.height)}
+    x.drawImage(img,0,0);
+    var fmt=p.querySelector('#icFmt').value,q=parseFloat(p.querySelector('#icQ').value)||0.9;
+    c.toBlob(function(blob){if(blob)downloadBlob(blob,'converted.'+(fmt==='image/png'?'png':fmt==='image/jpeg'?'jpg':'webp'))},fmt,q)});}},
+{g:'Images',id:'imgbase64',name:'Image to Base64',desc:'Turn an image into a Base64 data string.',run:function(p){
+  p.innerHTML='<label for="ibFile">Choose an image</label><input id="ibFile" type="file" accept="image/*">'+
+  '<img class="preview" id="ibPrev" alt="Chosen image preview" style="display:none">'+
+  '<label for="ibOut">Base64 data URL</label><textarea id="ibOut" rows="5" readonly placeholder="Choose an image first"></textarea>'+
+  '<p><button class="btn-ghost" id="ibCopy">Copy Base64</button></p><p class="muted mono" style="font-size:13px" id="ibSize"></p>';
+  p.querySelector('#ibFile').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
+    var r=new FileReader();r.onload=function(){p.querySelector('#ibOut').value=r.result;
+      p.querySelector('#ibSize').textContent=f.name+' · '+Math.round(f.size/1024)+' KB · '+r.result.length.toLocaleString()+' characters';
+      var prev=p.querySelector('#ibPrev');prev.src=r.result;prev.style.display='block'};r.readAsDataURL(f)});
+  p.querySelector('#ibCopy').addEventListener('click',function(){copyText(p.querySelector('#ibOut').value,this)});}},
+{g:'Images',id:'svgpng',name:'SVG to PNG',desc:'Paste SVG code, get a PNG to download.',run:function(p){
+  p.innerHTML='<label for="spSvg">SVG code</label><textarea id="spSvg" rows="6">&lt;svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"&gt;&lt;rect width="200" height="200" fill="#1d4a3a"/&gt;&lt;circle cx="100" cy="100" r="60" fill="#f2a97e"/&gt;&lt;text x="100" y="112" font-size="32" text-anchor="middle" fill="#f7f3ea" font-family="sans-serif"&gt;JD&lt;/text&gt;&lt;/svg&gt;</textarea>'+
+  '<div class="kv"><div><label for="spW">PNG width (px)</label><input id="spW" type="number" value="400" min="16" max="4000"></div><div><label for="spH">PNG height (px)</label><input id="spH" type="number" value="400" min="16" max="4000"></div></div>'+
+  '<p><button class="btn" id="spGo">Convert to PNG</button></p><img class="preview" id="spPrev" alt="PNG preview" style="display:none"><p class="muted" style="font-size:13px" id="spMsg"></p>';
+  p.querySelector('#spGo').addEventListener('click',function(){
+    var svg=p.querySelector('#spSvg').value;if(!svg.trim()){p.querySelector('#spMsg').textContent='Paste some SVG code first.';return}
+    var blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});var url=URL.createObjectURL(blob);
+    var img=new Image();img.onload=function(){var w=parseInt(p.querySelector('#spW').value,10)||400,h=parseInt(p.querySelector('#spH').value,10)||400;
+      var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+      var prev=p.querySelector('#spPrev');prev.src=c.toDataURL('image/png');prev.style.display='block';
+      c.toBlob(function(b){if(b)downloadBlob(b,'converted.png')},'image/png');
+      p.querySelector('#spMsg').textContent='PNG downloaded at '+w+' × '+h+' px.';URL.revokeObjectURL(url)};
+    img.onerror=function(){p.querySelector('#spMsg').textContent='That SVG could not be read. Check the code and try again.';URL.revokeObjectURL(url)};
+    img.src=url});}},
+/* Time */
+{g:'Time',id:'timezone',name:'Time zone converter',desc:'One moment, in two places at once.',run:function(p){
+  var zones=['UTC','Asia/Kathmandu','Asia/Kolkata','Asia/Dhaka','Asia/Singapore','Asia/Tokyo','Australia/Sydney','Europe/London','Europe/Paris','America/New_York','America/Chicago','America/Los_Angeles'];
+  function opts(sel){return zones.map(function(z){return '<option'+(z===sel?' selected':'')+'>'+z+'</option>'}).join('')}
+  p.innerHTML='<label for="tzIn">Date and time</label><input id="tzIn" type="datetime-local">'+
+  '<div class="kv"><div><label for="tzFrom">From zone</label><select id="tzFrom">'+opts('Asia/Kathmandu')+'</select></div>'+
+  '<div><label for="tzTo">To zone</label><select id="tzTo">'+opts('UTC')+'</select></div></div>'+
+  '<p><button class="btn" id="tzGo">Convert</button> <button class="btn-ghost" id="tzNow">Now</button></p>'+
+  '<div class="result"><div class="mono" id="tzOut">—</div><div class="muted" style="font-size:13px" id="tzOut2"></div></div>';
+  function offsetMs(date,tz){var parts=new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date);
+    var o={};parts.forEach(function(x){o[x.type]=x.value});
+    return Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute,+o.second)-date.getTime()}
+  function wallToUtc(str,tz){var m=str.match(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);if(!m)return null;
+    var guess=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]));
+    return new Date(guess.getTime()-offsetMs(guess,tz))}
+  function show(d,tz){return new Intl.DateTimeFormat('en-GB',{timeZone:tz,weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)}
+  function convert(){var v=p.querySelector('#tzIn').value;if(!v){p.querySelector('#tzOut').textContent='Pick a date and time.';return}
+    var from=p.querySelector('#tzFrom').value,to=p.querySelector('#tzTo').value;var utc=wallToUtc(v,from);if(!utc)return;
+    p.querySelector('#tzOut').textContent=show(utc,to)+' ('+to+')';
+    p.querySelector('#tzOut2').textContent='That is '+show(utc,from)+' in '+from+' · '+utc.toISOString().replace('T',' ').slice(0,19)+' UTC'}
+  p.querySelector('#tzGo').addEventListener('click',convert);
+  p.querySelector('#tzNow').addEventListener('click',function(){var now=new Date();var local=new Date(now.getTime()-now.getTimezoneOffset()*60000);
+    p.querySelector('#tzIn').value=local.toISOString().slice(0,16);convert()});}},
+{g:'Time',id:'duration',name:'Duration calculator',desc:'How long between two dates and times.',run:function(p){
+  p.innerHTML='<div class="kv"><div><label for="duFrom">From</label><input id="duFrom" type="datetime-local"></div><div><label for="duTo">To</label><input id="duTo" type="datetime-local"></div></div>'+
+  '<p><button class="btn" id="duGo">Calculate</button></p>'+
+  '<div class="result"><div class="big mono" id="duOut">—</div><div class="muted mono" style="font-size:13px" id="duOut2"></div></div>';
+  p.querySelector('#duGo').addEventListener('click',function(){var a=p.querySelector('#duFrom').value,b=p.querySelector('#duTo').value;
+    if(!a||!b){p.querySelector('#duOut').textContent='Pick both dates.';return}
+    var ms=Math.abs(new Date(b)-new Date(a));var s=Math.floor(ms/1000);
+    var d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+    p.querySelector('#duOut').textContent=d+' days · '+h+' hours · '+m+' minutes · '+sec+' seconds';
+    p.querySelector('#duOut2').textContent='Total: '+fmt(s/3600)+' hours · '+fmt(s/60)+' minutes · '+s.toLocaleString()+' seconds'});}}
+];
+
+var GROUPS=['Units','Numbers','Text and data','Colour and code','Images','Time'];
+document.getElementById('converterGroups').innerHTML=GROUPS.map(function(g){
+  var tools=TOOLS.filter(function(t){return t.g===g});
+  return '<h3 style="margin:24px 0 12px">'+g+' <span class="muted mono" style="font-size:13px">'+tools.length+' tools</span></h3>'+
+  '<div class="toolgrid">'+tools.map(function(t){
+    return '<button class="toolcard" data-tool="'+t.id+'"><span class="mono">'+t.g+'</span><h3>'+t.name+'</h3><p>'+t.desc+'</p></button>'}).join('')+'</div>';
+}).join('');
+var panel=document.getElementById('toolPanel'),currentTool=null;
+function openTool(id){
+  var t=TOOLS.find(function(x){return x.id===id});if(!t)return;currentTool=id;
+  panel.style.display='block';
+  panel.innerHTML='<p><button class="btn-ghost" id="toolBack">All converters</button></p><p class="eyebrow">'+t.g+'</p><h3 style="font-size:22px">'+t.name+'</h3><p class="muted">'+t.desc+' Runs in this browser. Nothing leaves this device.</p><div id="toolBody"></div>';
+  panel.querySelector('#toolBack').addEventListener('click',function(){panel.style.display='none';currentTool=null;if(panel.scrollIntoView)panel.scrollIntoView({block:'nearest'})});
+  t.run(panel.querySelector('#toolBody'));
+  if(panel.scrollIntoView)panel.scrollIntoView({block:'start'});
+}
+document.querySelectorAll('[data-tool]').forEach(function(b){b.addEventListener('click',function(){openTool(b.getAttribute('data-tool'))})});
 route();
 </script>
 </body>
